@@ -1,24 +1,23 @@
-import { useMemo, useState } from "react";
-import { LazyMotion } from "motion/react";
-import * as m from "motion/react-m";
-import { activeTools, taskChips, toolById } from "../registry/index.js";
+import { useMemo } from "react";
+import { Link } from "react-router";
+import { ArrowRight } from "lucide-react";
+import { activeTools, toolById } from "../registry/index.js";
 import { siteConfig } from "../site.config.js";
 import { PageShell } from "../components/layout/PageShell.jsx";
 import { HeroWorkbench } from "../components/home/HeroWorkbench.jsx";
+import { EditorialMarquee } from "../components/home/EditorialMarquee.jsx";
 import { CategoryStations } from "../components/home/CategoryStations.jsx";
 import { ToolCard } from "../components/cards/ToolCard.jsx";
 import { useFavorites } from "../hooks/useFavorites.js";
 import { useRecentTools } from "../hooks/useRecentTools.js";
 import { useHydrated } from "../hooks/useHydrated.js";
 
-const loadDomMax = () => import("motion/react").then((r) => r.domMax);
-
 export function meta() {
   return [
-    { title: `${siteConfig.brandName} — Everything you need. One toolkit.` },
+    { title: `${siteConfig.brandName} — Small tools. Big time saved.` },
     { name: "description", content: siteConfig.description },
     { tagName: "link", rel: "canonical", href: `${siteConfig.baseUrl}/` },
-    { property: "og:title", content: `${siteConfig.brandName} — Everything you need. One toolkit.` },
+    { property: "og:title", content: `${siteConfig.brandName} — Small tools. Big time saved.` },
     { property: "og:description", content: siteConfig.description },
     { property: "og:type", content: "website" },
     { property: "og:url", content: `${siteConfig.baseUrl}/` },
@@ -28,43 +27,90 @@ export function meta() {
 }
 
 export default function Home() {
-  const [selectedTask, setSelectedTask] = useState("all");
   const hydrated = useHydrated();
   const { favorites, isFavorite, toggleFavorite } = useFavorites();
   const { recentTools } = useRecentTools();
+
+  const featuredTools = useMemo(
+    () => activeTools.filter((t) => t.featured).slice(0, 4),
+    []
+  );
 
   const favoriteTools = useMemo(
     () => favorites.map((id) => toolById[id]).filter(Boolean),
     [favorites]
   );
 
-  const playgroundTools = useMemo(() => {
-    if (selectedTask === "all") return activeTools;
-    return activeTools.filter((t) => t.taskGroup === selectedTask);
-  }, [selectedTask]);
+  const recentlyAdded = useMemo(
+    () =>
+      [...activeTools]
+        .sort((a, b) => b.dateAdded.localeCompare(a.dateAdded))
+        .slice(0, 3),
+    []
+  );
 
   return (
     <PageShell>
       <HeroWorkbench />
+      <EditorialMarquee />
 
-      {/* Returning visitor: Recently used & Favorites near the top */}
+      {/* Featured tools — asymmetric 12-col playground */}
+      {featuredTools.length > 0 && (
+        <section
+          aria-labelledby="featured-heading"
+          className="mx-auto max-w-[1200px] px-4 pt-12 sm:px-6"
+        >
+          <div className="mb-5 flex items-baseline justify-between gap-4">
+            <h2 id="featured-heading" className="font-display text-2xl font-bold tracking-tight sm:text-3xl">
+              Featured utilities
+            </h2>
+            <Link
+              to="/tools"
+              className="inline-flex items-center gap-1 text-sm font-semibold text-ink no-underline hover:opacity-75"
+            >
+              All {activeTools.length} tools
+              <ArrowRight className="h-4 w-4" aria-hidden="true" />
+            </Link>
+          </div>
+          <div className="grid gap-4 sm:grid-cols-2 lg:grid-cols-12">
+            {featuredTools.map((tool, i) => (
+              <div
+                key={tool.id}
+                className={i === 0 || i === 3 ? "lg:col-span-7" : "lg:col-span-5"}
+              >
+                <ToolCard
+                  tool={tool}
+                  isFavorite={hydrated && isFavorite(tool.id)}
+                  onToggleFavorite={toggleFavorite}
+                  className="h-full"
+                />
+              </div>
+            ))}
+          </div>
+        </section>
+      )}
+
+      {/* Returning visitor: Recently used & Saved favorites */}
       {hydrated && (recentTools.length > 0 || favoriteTools.length > 0) && (
         <section
           aria-labelledby="returning-heading"
-          className="mx-auto max-w-[1200px] space-y-6 px-4 pt-10 sm:px-6"
+          className="mx-auto max-w-[1200px] space-y-6 px-4 pt-12 sm:px-6"
         >
-          <h2 id="returning-heading" className="font-display text-2xl font-extrabold">
+          <h2 id="returning-heading" className="font-display text-2xl font-bold tracking-tight sm:text-3xl">
             Pick up where you left off
           </h2>
 
           {recentTools.length > 0 && (
             <div>
-              <h3 className="mb-3 text-sm font-bold text-muted">Recently used</h3>
+              <h3 className="mb-3 font-mono text-xs font-semibold uppercase tracking-wider text-muted">
+                Recently used
+              </h3>
               <div className="grid gap-4 sm:grid-cols-2 lg:grid-cols-3">
                 {recentTools.slice(0, 3).map((tool) => (
                   <ToolCard
                     key={tool.id}
                     tool={tool}
+                    variant="compact"
                     isFavorite={isFavorite(tool.id)}
                     onToggleFavorite={toggleFavorite}
                   />
@@ -75,12 +121,15 @@ export default function Home() {
 
           {favoriteTools.length > 0 && (
             <div>
-              <h3 className="mb-3 text-sm font-bold text-muted">Saved favorites</h3>
+              <h3 className="mb-3 font-mono text-xs font-semibold uppercase tracking-wider text-muted">
+                Saved favorites
+              </h3>
               <div className="grid gap-4 sm:grid-cols-2 lg:grid-cols-3">
                 {favoriteTools.map((tool) => (
                   <ToolCard
                     key={tool.id}
                     tool={tool}
+                    variant="compact"
                     isFavorite
                     onToggleFavorite={toggleFavorite}
                   />
@@ -91,74 +140,34 @@ export default function Home() {
         </section>
       )}
 
-      {/* Task chips + Uneven Living Tool Playground */}
-      <section aria-labelledby="playground-heading" className="mx-auto max-w-[1200px] px-4 py-12 sm:px-6">
-        <div className="flex flex-wrap items-center justify-between gap-4">
-          <div>
-            <h2 id="playground-heading" className="font-display text-2xl font-extrabold sm:text-3xl">
-              Interactive workbench
-            </h2>
-            <p className="mt-1 text-sm text-muted">
-              Hover or focus any card to preview how it works.
-            </p>
-          </div>
-          <div className="flex flex-wrap gap-2" role="group" aria-label="Filter by task">
-            {taskChips.map((chip) => {
-              const active = selectedTask === chip.id;
-              return (
-                <button
-                  key={chip.id}
-                  type="button"
-                  onClick={() => setSelectedTask(chip.id)}
-                  aria-pressed={active}
-                  className={`min-h-[44px] rounded-full border px-4 py-1.5 text-sm font-semibold transition-colors ${
-                    active
-                      ? "border-ink bg-[#111115] text-[#C8FF2E]"
-                      : "border-line bg-surface text-ink hover:border-ink"
-                  }`}
-                >
-                  {chip.label}
-                </button>
-              );
-            })}
-          </div>
-        </div>
-
-        <LazyMotion features={loadDomMax}>
-          <m.div
-            layout
-            transition={{ duration: 0.25 }}
-            className="mt-6 grid gap-4 sm:grid-cols-2 lg:grid-cols-6"
-          >
-            {playgroundTools.map((tool, index) => {
-              const isFeaturedSize = selectedTask === "all" && (index === 0 || index === 5);
-              const spanClass =
-                isFeaturedSize
-                  ? "lg:col-span-3"
-                  : selectedTask === "all"
-                    ? "lg:col-span-2"
-                    : "lg:col-span-3";
-              return (
-                <m.div key={tool.id} layout transition={{ duration: 0.25 }} className={spanClass}>
-                  <ToolCard
-                    tool={tool}
-                    featured={isFeaturedSize}
-                    isFavorite={hydrated && isFavorite(tool.id)}
-                    onToggleFavorite={toggleFavorite}
-                    className="h-full"
-                  />
-                </m.div>
-              );
-            })}
-          </m.div>
-        </LazyMotion>
-      </section>
-
-      {/* Four Category Stations */}
+      {/* Numbered Category Workshops */}
       <CategoryStations
         isFavorite={(id) => hydrated && isFavorite(id)}
         onToggleFavorite={toggleFavorite}
       />
+
+      {/* Recently added */}
+      {recentlyAdded.length > 0 && (
+        <section
+          aria-labelledby="recent-added-heading"
+          className="mx-auto max-w-[1200px] px-4 pb-6 pt-2 sm:px-6"
+        >
+          <h2 id="recent-added-heading" className="mb-4 font-display text-2xl font-bold tracking-tight sm:text-3xl">
+            Recently added
+          </h2>
+          <div className="grid gap-4 sm:grid-cols-2 lg:grid-cols-3">
+            {recentlyAdded.map((tool) => (
+              <ToolCard
+                key={tool.id}
+                tool={tool}
+                variant="compact"
+                isFavorite={hydrated && isFavorite(tool.id)}
+                onToggleFavorite={toggleFavorite}
+              />
+            ))}
+          </div>
+        </section>
+      )}
     </PageShell>
   );
 }

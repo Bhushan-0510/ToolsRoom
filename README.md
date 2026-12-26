@@ -1,4 +1,4 @@
-# Tools Hub
+# ToolsRoom
 
 A free, privacy-first collection of browser-based utilities built on **The Workbench** design system. Every tool runs 100% locally in your browser with zero backend, zero uploads, and zero tracking.
 

@@ -20,7 +20,13 @@ export function Layout({ children }) {
       <head>
         <meta charSet="utf-8" />
         <meta name="viewport" content="width=device-width, initial-scale=1" />
+        <meta name="theme-color" content="#0D362F" />
         <link rel="icon" type="image/svg+xml" href="/favicon.svg" />
+        <link rel="icon" type="image/png" sizes="32x32" href="/favicon-32x32.png" />
+        <link rel="icon" type="image/png" sizes="16x16" href="/favicon-16x16.png" />
+        <link rel="shortcut icon" href="/favicon.ico" />
+        <link rel="apple-touch-icon" sizes="180x180" href="/apple-touch-icon.png" />
+        <link rel="manifest" href="/site.webmanifest" />
         <Meta />
         <Links />
         <script dangerouslySetInnerHTML={{ __html: THEME_INIT_SCRIPT }} />
@@ -28,7 +34,7 @@ export function Layout({ children }) {
       <body className="min-h-screen bg-bg text-ink antialiased">
         <a
           href="#main-content"
-          className="sr-only focus:not-sr-only focus:fixed focus:top-3 focus:left-3 focus:z-50 focus:rounded-[12px] focus:border-[1.5px] focus:border-ink focus:bg-marigold focus:px-4 focus:py-2 focus:font-semibold focus:text-[#14123A]"
+          className="sr-only focus:not-sr-only focus:fixed focus:top-3 focus:left-3 focus:z-50 focus:rounded-[10px] focus:border focus:border-line focus:bg-surface focus:px-4 focus:py-2 focus:font-semibold focus:text-ink"
         >
           Skip to main content
         </a>
@@ -70,7 +76,7 @@ export function ErrorBoundary({ error }) {
         <div className="mt-6 flex flex-wrap gap-3">
           <Link
             to="/"
-            className="inline-flex min-h-[44px] items-center rounded-[12px] border-[1.5px] border-ink bg-cobalt px-5 py-2.5 font-semibold text-white"
+            className="inline-flex min-h-[44px] items-center rounded-[10px] bg-ink px-5 py-2.5 font-medium text-surface"
           >
             Back to home
           </Link>

@@ -4,7 +4,7 @@ const rawBaseUrl =
   "http://localhost:5173";
 
 export const siteConfig = {
-  brandName: "Tools Hub",
+  brandName: "ToolsRoom",
   tagline: "Useful tools that stay on your device.",
   description:
     "A free, privacy-first workbench of browser-based calculators, text utilities, developer tools, and everyday helpers. No accounts, no uploads, no tracking.",

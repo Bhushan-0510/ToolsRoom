@@ -58,7 +58,7 @@ export default function PercentageCalculator() {
                 setA("50");
                 setB("75");
               }}
-              className="inline-flex min-h-[44px] items-center gap-2 rounded-[12px] border-[1.5px] border-ink bg-marigold px-3.5 py-2 text-sm font-semibold text-[#14123A]"
+              className="inline-flex min-h-[40px] items-center gap-2 rounded-[10px] border border-primary/30 bg-accent-soft px-3.5 py-2 text-sm font-medium text-primary"
             >
               <Sparkles className="h-4 w-4" aria-hidden="true" />
               Try an example

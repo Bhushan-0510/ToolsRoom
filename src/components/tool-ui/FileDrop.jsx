@@ -29,10 +29,10 @@ export function FileDrop({
         setDragging(false);
         handleFiles(e.dataTransfer.files);
       }}
-      className={`rounded-[20px] border-[1.5px] border-dashed p-6 text-center transition-all duration-150 ${
+      className={`rounded-[12px] border border-dashed p-6 text-center transition-colors ${
         dragging
-          ? "scale-[1.01] border-cobalt bg-cobalt/10"
-          : "border-line bg-bg"
+          ? "border-primary bg-accent-soft"
+          : "border-line bg-surface-muted"
       } ${className}`}
     >
       <input
@@ -45,12 +45,12 @@ export function FileDrop({
           e.target.value = "";
         }}
       />
-      <Upload className={`mx-auto h-6 w-6 ${dragging ? "text-cobalt" : "text-muted"}`} aria-hidden="true" />
-      <p className="mt-2 text-sm font-semibold text-ink">{label}</p>
+      <Upload className={`mx-auto h-5 w-5 ${dragging ? "text-primary" : "text-muted"}`} aria-hidden="true" />
+      <p className="mt-2 text-sm font-medium text-ink">{label}</p>
       {hint && <p className="mt-1 text-xs text-muted">{hint}</p>}
       <label
         htmlFor={inputId}
-        className="mt-4 inline-flex min-h-[44px] cursor-pointer items-center rounded-[12px] border-[1.5px] border-ink bg-surface px-4 py-2 text-sm font-semibold text-ink hover:bg-marigold hover:text-[#14123A]"
+        className="mt-4 inline-flex min-h-[40px] cursor-pointer items-center rounded-[10px] border border-line bg-surface px-4 py-2 text-sm font-medium text-ink hover:border-ink/30"
       >
         Choose file
       </label>

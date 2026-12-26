@@ -45,36 +45,42 @@ export default function CategoryRoute() {
           <nav aria-label="Breadcrumb" className="text-sm text-muted">
             <ol className="flex flex-wrap items-center gap-2">
               <li>
-                <Link to="/" className="hover:text-ink hover:underline">
+                <Link to="/" className="no-underline hover:text-ink">
                   Home
                 </Link>
               </li>
               <li aria-hidden="true">/</li>
               <li>
-                <Link to="/tools" className="hover:text-ink hover:underline">
-                  Tools
+                <Link to="/tools" className="no-underline hover:text-ink">
+                  Explore Tools
                 </Link>
               </li>
               <li aria-hidden="true">/</li>
-              <li className="font-semibold text-ink">{cat.name}</li>
+              <li className="font-medium text-ink">{cat.name}</li>
             </ol>
           </nav>
         </div>
 
-        <div className="mt-6 flex items-center gap-4">
+        <div className="mt-6 flex items-center gap-3.5 border-b border-line pb-5">
           <span
-            className="flex h-12 w-12 shrink-0 items-center justify-center rounded-[12px] border-[1.5px] border-ink text-[#14123A]"
-            style={{ backgroundColor: cat.fill }}
+            className="flex h-11 w-11 shrink-0 items-center justify-center rounded-[10px] border border-ink"
+            style={{ backgroundColor: cat.fill, color: cat.textOnFill }}
           >
-            <ToolIcon name={cat.icon} className="h-6 w-6" />
+            <ToolIcon name={cat.icon} className="h-5 w-5" />
           </span>
           <div>
-            <h1 className="font-display text-3xl font-extrabold sm:text-4xl">{cat.name}</h1>
-            <p className="mt-1 text-muted">{cat.description}</p>
+            <div className="flex items-center gap-2.5">
+              <span className="font-mono text-xs font-bold text-muted">{cat.number}</span>
+              <h1 className="font-display text-3xl font-bold tracking-tight">{cat.name}</h1>
+              <span className="rounded-full border border-line bg-surface px-2.5 py-0.5 font-mono text-xs font-medium text-muted">
+                {items.length} {items.length === 1 ? "tool" : "tools"}
+              </span>
+            </div>
+            <p className="mt-1 text-sm text-muted">{cat.description}</p>
           </div>
         </div>
 
-        <div className="mt-8 grid gap-4 sm:grid-cols-2 lg:grid-cols-3">
+        <div className="mt-6 grid gap-4 sm:grid-cols-2 lg:grid-cols-3">
           {items.map((tool) => (
             <ToolCard
               key={tool.id}

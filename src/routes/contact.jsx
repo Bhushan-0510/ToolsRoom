@@ -27,7 +27,7 @@ export default function ContactRoute() {
                 href={siteConfig.repositoryUrl}
                 target="_blank"
                 rel="noreferrer"
-                className="inline-flex min-h-[44px] items-center rounded-[12px] border-[1.5px] border-ink bg-surface px-5 py-2 font-semibold text-ink hover:bg-marigold hover:text-[#14123A]"
+                className="inline-flex min-h-[44px] items-center rounded-[10px] border border-line bg-surface px-5 py-2 text-sm font-medium text-ink no-underline hover:border-ink/30"
               >
                 Open GitHub Repository
               </a>
@@ -35,7 +35,7 @@ export default function ContactRoute() {
             {siteConfig.contactEmail && (
               <a
                 href={`mailto:${siteConfig.contactEmail}`}
-                className="inline-flex min-h-[44px] items-center rounded-[12px] border-[1.5px] border-ink bg-cobalt px-5 py-2 font-semibold text-white"
+                className="inline-flex min-h-[44px] items-center rounded-[10px] bg-ink px-5 py-2 text-sm font-medium text-surface no-underline hover:opacity-90"
               >
                 Email {siteConfig.contactEmail}
               </a>

@@ -1,7 +1,5 @@
 import { useEffect, useMemo, useRef, useState } from "react";
 import { useNavigate } from "react-router";
-import { domMax, LazyMotion } from "motion/react";
-import * as m from "motion/react-m";
 import { ArrowRight, Search, X } from "lucide-react";
 import { activeTools, categoryById } from "../../registry/index.js";
 import { ToolIcon } from "../../registry/icons.js";
@@ -16,7 +14,7 @@ function HighlightText({ text, query }) {
   const parts = String(text).split(re);
   return parts.map((part, idx) =>
     idx % 2 === 1 ? (
-      <mark key={idx} className="rounded bg-[#C8FF2E] px-0.5 text-[#111115]">
+      <mark key={idx} className="rounded bg-[#F3CF4D] px-0.5 text-[#191A1C]">
         {part}
       </mark>
     ) : (
@@ -107,97 +105,92 @@ export function CommandPalette({ open, onClose }) {
   };
 
   return (
-    <LazyMotion features={domMax}>
+    <div
+      className="fixed inset-0 z-50 flex items-start justify-center bg-[#191A1C]/55 px-4 pt-16 sm:pt-24"
+      onClick={onClose}
+    >
       <div
-        className="fixed inset-0 z-50 flex items-start justify-center bg-[#111115]/75 px-4 pt-16 sm:pt-24"
-        onClick={onClose}
+        ref={dialogRef}
+        role="dialog"
+        aria-modal="true"
+        aria-label="Search tools"
+        onClick={(e) => e.stopPropagation()}
+        onKeyDown={handleKeyDown}
+        className="studio-shadow w-full max-w-xl overflow-hidden rounded-[14px] border border-ink bg-surface"
       >
-        <m.div
-          ref={dialogRef}
-          role="dialog"
-          aria-modal="true"
-          aria-label="Search tools"
-          initial={{ opacity: 0, scale: 0.97 }}
-          animate={{ opacity: 1, scale: 1 }}
-          transition={{ duration: 0.16, ease: "easeOut" }}
-          onClick={(e) => e.stopPropagation()}
-          onKeyDown={handleKeyDown}
-          className="studio-shadow w-full max-w-xl overflow-hidden rounded-[20px] border border-line bg-surface"
-        >
-          <div className="flex items-center gap-3 border-b border-line px-4 py-3">
-            <Search className="h-5 w-5 shrink-0 text-muted" aria-hidden="true" />
-            <input
-              ref={inputRef}
-              type="search"
-              value={query}
-              onChange={(e) => {
-                setQuery(e.target.value);
-                setActiveIndex(0);
-              }}
-              placeholder="Try “tax”, “shrink photo”, “count letters”, or “timer”…"
-              aria-label="Search tools"
-              className="w-full bg-transparent text-base text-ink placeholder:text-muted focus:outline-none"
-            />
-            <button
-              type="button"
-              onClick={onClose}
-              aria-label="Close search"
-              className="inline-flex min-h-[44px] min-w-[44px] items-center justify-center rounded-[12px] text-muted hover:text-ink"
-            >
-              <X className="h-5 w-5" aria-hidden="true" />
-            </button>
-          </div>
+        <div className="flex items-center gap-3 border-b border-line px-4 py-3">
+          <Search className="h-4 w-4 shrink-0 text-muted" aria-hidden="true" />
+          <input
+            ref={inputRef}
+            type="search"
+            value={query}
+            onChange={(e) => {
+              setQuery(e.target.value);
+              setActiveIndex(0);
+            }}
+            placeholder="Search tools (e.g. gst, json, qr, timer)…"
+            aria-label="Search tools"
+            className="w-full bg-transparent text-sm text-ink placeholder:text-muted focus:outline-none"
+          />
+          <button
+            type="button"
+            onClick={onClose}
+            aria-label="Close search"
+            className="inline-flex min-h-[36px] min-w-[36px] items-center justify-center rounded-[8px] text-muted hover:text-ink"
+          >
+            <X className="h-4 w-4" aria-hidden="true" />
+          </button>
+        </div>
 
-          <div className="max-h-[60vh] overflow-y-auto p-2">
-            {isFallback && (
-              <div className="px-3 py-2 text-xs font-semibold text-muted">
-                No exact match for &ldquo;{query}&rdquo; — closest tools:
-              </div>
-            )}
-            <m.ul layout role="listbox" aria-label="Matching tools" className="space-y-1">
-              {displayList.map((tool, index) => {
-                const cat = categoryById[tool.category];
-                const isSelected = index === safeIndex;
-                return (
-                  <m.li key={tool.id} layout role="option" aria-selected={isSelected}>
-                    <button
-                      type="button"
-                      onClick={() => handleSelect(tool)}
-                      onMouseEnter={() => setActiveIndex(index)}
-                      className={`flex w-full items-center gap-3 rounded-[12px] px-3 py-2.5 text-left transition-colors ${
-                        isSelected ? "bg-[#C8FF2E] text-[#111115]" : "hover:bg-surface-2"
-                      }`}
+        <div className="max-h-[60vh] overflow-y-auto p-2">
+          {isFallback && (
+            <div className="px-3 py-2 text-xs font-medium text-muted">
+              No exact match for &ldquo;{query}&rdquo; — closest tools:
+            </div>
+          )}
+          <ul role="listbox" aria-label="Matching tools" className="space-y-1">
+            {displayList.map((tool, index) => {
+              const cat = categoryById[tool.category];
+              const isSelected = index === safeIndex;
+              return (
+                <li key={tool.id} role="option" aria-selected={isSelected}>
+                  <button
+                    type="button"
+                    onClick={() => handleSelect(tool)}
+                    onMouseEnter={() => setActiveIndex(index)}
+                    className={`flex w-full items-center gap-3 rounded-[10px] px-3 py-2.5 text-left transition-colors ${
+                      isSelected ? "bg-[#F3CF4D] text-[#191A1C]" : "hover:bg-surface-muted"
+                    }`}
+                  >
+                    <span
+                      className="flex h-9 w-9 shrink-0 items-center justify-center rounded-[8px] border border-ink/20"
+                      style={{
+                        backgroundColor: cat?.fill || "#F3CF4D",
+                        color: cat?.textOnFill || "#191A1C",
+                      }}
                     >
+                      <ToolIcon name={tool.icon} className="h-4 w-4" />
+                    </span>
+                    <span className="min-w-0 flex-1">
+                      <span className="block truncate font-display text-sm font-bold">
+                        <HighlightText text={tool.name} query={query} />
+                      </span>
                       <span
-                        className="flex h-10 w-10 shrink-0 items-center justify-center rounded-[10px] border border-ink"
-                        style={{
-                          backgroundColor: cat?.fill || "#C8FF2E",
-                          color: cat?.textOnFill || "#111115",
-                        }}
+                        className={`block truncate text-xs ${
+                          isSelected ? "text-[#191A1C]/80" : "text-muted"
+                        }`}
                       >
-                        <ToolIcon name={tool.icon} className="h-5 w-5" />
+                        <HighlightText text={tool.description} query={query} />
                       </span>
-                      <span className="min-w-0 flex-1">
-                        <span className="block truncate font-display text-base font-bold">
-                          <HighlightText text={tool.action} query={query} />
-                        </span>
-                        <span
-                          className={`block truncate text-xs ${
-                            isSelected ? "text-[#111115]/80" : "text-muted"
-                          }`}
-                        >
-                          <HighlightText text={tool.name} query={query} /> · {tool.example}
-                        </span>
-                      </span>
-                      <ArrowRight className="h-4 w-4 shrink-0" aria-hidden="true" />
-                    </button>
-                  </m.li>
-                );
-              })}
-            </m.ul>
-          </div>
-        </m.div>
+                    </span>
+                    <ArrowRight className="h-4 w-4 shrink-0" aria-hidden="true" />
+                  </button>
+                </li>
+              );
+            })}
+          </ul>
+        </div>
       </div>
-    </LazyMotion>
+    </div>
   );
 }

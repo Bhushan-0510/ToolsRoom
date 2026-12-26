@@ -14,8 +14,8 @@ export function MobileBottomBar({ onOpenSearch, favoriteCount = 0 }) {
       <div className="mx-auto flex max-w-md items-center justify-around gap-2">
         <Link
           to="/"
-          className={`flex min-h-[44px] flex-1 flex-col items-center justify-center rounded-[12px] px-3 py-1 text-xs font-semibold ${
-            isHome ? "bg-[#111115] text-[#C8FF2E]" : "text-muted hover:text-ink"
+          className={`flex min-h-[44px] flex-1 flex-col items-center justify-center rounded-[10px] px-3 py-1 text-xs font-medium no-underline ${
+            isHome ? "bg-[#191A1C] text-[#F4F0E7]" : "text-muted hover:text-ink"
           }`}
         >
           <Home className="h-4 w-4" aria-hidden="true" />
@@ -25,7 +25,7 @@ export function MobileBottomBar({ onOpenSearch, favoriteCount = 0 }) {
         <button
           type="button"
           onClick={onOpenSearch}
-          className="flex min-h-[44px] flex-1 flex-col items-center justify-center rounded-[12px] px-3 py-1 text-xs font-semibold text-muted hover:text-ink"
+          className="flex min-h-[44px] flex-1 flex-col items-center justify-center rounded-[10px] px-3 py-1 text-xs font-medium text-muted hover:text-ink"
         >
           <Search className="h-4 w-4" aria-hidden="true" />
           <span>Search</span>
@@ -33,8 +33,8 @@ export function MobileBottomBar({ onOpenSearch, favoriteCount = 0 }) {
 
         <Link
           to="/tools?favorites=1"
-          className={`flex min-h-[44px] flex-1 flex-col items-center justify-center rounded-[12px] px-3 py-1 text-xs font-semibold ${
-            isFavorites ? "bg-[#111115] text-[#C8FF2E]" : "text-muted hover:text-ink"
+          className={`flex min-h-[44px] flex-1 flex-col items-center justify-center rounded-[10px] px-3 py-1 text-xs font-medium no-underline ${
+            isFavorites ? "bg-[#191A1C] text-[#F4F0E7]" : "text-muted hover:text-ink"
           }`}
         >
           <Bookmark className="h-4 w-4" aria-hidden="true" />

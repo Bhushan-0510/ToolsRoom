@@ -3,7 +3,7 @@ export function SegmentedControl({ label, options, value, onChange, className = 
     <div
       role="radiogroup"
       aria-label={label}
-      className={`inline-flex flex-wrap gap-1.5 rounded-[12px] border border-line bg-surface-2 p-1 ${className}`}
+      className={`inline-flex flex-wrap gap-1 rounded-[10px] border border-line bg-surface-muted p-1 ${className}`}
     >
       {options.map((opt) => {
         const selected = opt.value === value;
@@ -14,9 +14,9 @@ export function SegmentedControl({ label, options, value, onChange, className = 
             role="radio"
             aria-checked={selected}
             onClick={() => onChange(opt.value)}
-            className={`min-h-[40px] rounded-[9px] px-3.5 py-1.5 text-sm font-semibold transition-colors ${
+            className={`min-h-[38px] rounded-[8px] px-3 py-1.5 text-sm font-medium transition-colors ${
               selected
-                ? "border border-ink bg-[#111115] text-[#C8FF2E]"
+                ? "border border-ink bg-[#191A1C] font-semibold text-[#F4F0E7]"
                 : "border border-transparent text-muted hover:text-ink"
             }`}
           >

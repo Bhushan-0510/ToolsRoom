@@ -1,12 +1,16 @@
 <svg xmlns="http://www.w3.org/2000/svg" width="1200" height="630" viewBox="0 0 1200 630" fill="none">
-  <rect width="1200" height="630" fill="#F7F4EC"/>
-  <rect x="48" y="48" width="1104" height="534" rx="28" fill="#FFFFFF" stroke="#17161D" stroke-width="4"/>
-  <rect x="96" y="108" width="56" height="56" rx="14" fill="#FF7A59" stroke="#17161D" stroke-width="3"/>
-  <rect x="168" y="108" width="56" height="56" rx="14" fill="#B9A6FF" stroke="#17161D" stroke-width="3"/>
-  <rect x="240" y="108" width="56" height="56" rx="14" fill="#C6F432" stroke="#17161D" stroke-width="3"/>
-  <rect x="312" y="108" width="56" height="56" rx="14" fill="#4FD8C4" stroke="#17161D" stroke-width="3"/>
-  <text x="96" y="270" fill="#17161D" font-family="system-ui, -apple-system, sans-serif" font-size="84" font-weight="800">Tools Hub</text>
-  <text x="96" y="348" fill="#5C5968" font-family="system-ui, -apple-system, sans-serif" font-size="36" font-weight="500">Useful tools that stay on your device.</text>
-  <rect x="96" y="420" width="380" height="64" rx="14" fill="#C6F432" stroke="#17161D" stroke-width="3"/>
-  <text x="128" y="462" fill="#17161D" font-family="monospace" font-size="26" font-weight="700">100% Client-Side · Zero Tracking</text>
+  <rect width="1200" height="630" fill="#F4F0E7"/>
+  <rect x="48" y="48" width="1104" height="534" rx="28" fill="#FFFFFF" stroke="#191A1C" stroke-width="4"/>
+  <!-- tR Brand Mark -->
+  <g transform="translate(96, 108)">
+    <path d="M27 17v44c0 10 6 16 16 16h2" stroke="#0D362F" stroke-width="11" stroke-linecap="round"/>
+    <path d="M15 39h24" stroke="#0D362F" stroke-width="11" stroke-linecap="round"/>
+    <path d="M55 17v60" stroke="#0D362F" stroke-width="11" stroke-linecap="round"/>
+    <path d="M55 17h15c10 0 17 6.5 17 16s-7 16-17 16H55" stroke="#FF613E" stroke-width="11" stroke-linecap="round" stroke-linejoin="round"/>
+    <path d="M68 49l18 28" stroke="#FF613E" stroke-width="11" stroke-linecap="round"/>
+  </g>
+  <text x="96" y="290" fill="#0D362F" font-family="system-ui, -apple-system, sans-serif" font-size="88" font-weight="800" letter-spacing="-2">ToolsRoom</text>
+  <text x="96" y="362" fill="#5C5968" font-family="system-ui, -apple-system, sans-serif" font-size="36" font-weight="500">Useful tools that stay on your device.</text>
+  <rect x="96" y="432" width="410" height="64" rx="14" fill="#FF613E" stroke="#191A1C" stroke-width="3"/>
+  <text x="128" y="474" fill="#FFFFFF" font-family="monospace" font-size="26" font-weight="700">100% Client-Side · Zero Tracking</text>
 </svg>

@@ -20,7 +20,7 @@ export default function JsonFormatter() {
   const [initialPayload] = useState(
     () =>
       consumeSmartPayload("json-formatter")?.value ??
-      '{\n  "tool": "Tools Hub",\n  "local": true\n}'
+      '{\n  "tool": "ToolsRoom",\n  "local": true\n}'
   );
   const [input, setInput] = useState(initialPayload);
   const [mode, setMode] = useState("format");
@@ -89,11 +89,11 @@ export default function JsonFormatter() {
             <button
               type="button"
               onClick={() => {
-                const sample = '{"name":"Tools Hub","local":true,"items":[1,2,3]}';
+                const sample = '{"name":"ToolsRoom","local":true,"items":[1,2,3]}';
                 setInput(sample);
                 runProcess(sample, mode, indent);
               }}
-              className="inline-flex min-h-[44px] items-center gap-2 rounded-[12px] border-[1.5px] border-ink bg-marigold px-3.5 py-2 text-sm font-semibold text-[#14123A]"
+              className="inline-flex min-h-[40px] items-center gap-2 rounded-[10px] border border-primary/30 bg-accent-soft px-3.5 py-2 text-sm font-medium text-primary"
             >
               <Sparkles className="h-4 w-4" aria-hidden="true" />
               Try an example
@@ -205,7 +205,7 @@ export default function JsonFormatter() {
                   readOnly
                   rows={10}
                   mono
-                  className="bg-[#111115] text-[#FAF8F3] border-[#2C2C3A]"
+                  className="bg-surface-muted text-ink border-line"
                 />
               </Field>
             </>

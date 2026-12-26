@@ -27,7 +27,7 @@ export default function AboutRoute() {
           </p>
           <Link
             to="/tools"
-            className="inline-flex min-h-[44px] items-center rounded-[12px] border-[1.5px] border-ink bg-cobalt px-5 py-2 font-semibold text-white"
+            className="inline-flex min-h-[44px] items-center rounded-[10px] bg-ink px-5 py-2 text-sm font-medium text-surface no-underline hover:opacity-90"
           >
             Browse all tools
           </Link>

@@ -1,8 +1,8 @@
 import { useState } from "react";
 import { Link, NavLink } from "react-router";
-import { Menu, Moon, Search, Sun, Wrench, X } from "lucide-react";
+import { Menu, Moon, Search, Sun, X } from "lucide-react";
 import { categories } from "../../registry/index.js";
-import { siteConfig } from "../../site.config.js";
+import { BrandLogo } from "../common/BrandLogo.jsx";
 import { useTheme } from "../../hooks/useTheme.js";
 import { useHydrated } from "../../hooks/useHydrated.js";
 
@@ -18,12 +18,10 @@ export function SiteHeader({ onOpenSearch }) {
       <div className="mx-auto flex max-w-[1200px] items-center justify-between gap-4 px-4 py-3 sm:px-6">
         <Link
           to="/"
-          className="inline-flex min-h-[44px] items-center gap-2.5 font-display text-xl font-extrabold tracking-tight text-ink"
+          className="inline-flex min-h-[40px] items-center no-underline"
+          aria-label="ToolsRoom home"
         >
-          <span className="flex h-9 w-9 items-center justify-center rounded-[10px] border border-ink bg-[#111115] text-[#C8FF2E]">
-            <Wrench className="h-4 w-4" aria-hidden="true" />
-          </span>
-          <span>{siteConfig.brandName}</span>
+          <BrandLogo className="h-7 w-auto sm:h-8" />
         </Link>
 
         <nav aria-label="Primary navigation" className="hidden items-center gap-1 lg:flex">
@@ -31,8 +29,8 @@ export function SiteHeader({ onOpenSearch }) {
             to="/"
             end
             className={({ isActive }) =>
-              `inline-flex min-h-[40px] items-center rounded-[10px] px-3 py-1.5 text-sm font-semibold transition-colors ${
-                isActive ? "bg-surface-2 text-ink" : "text-muted hover:text-ink"
+              `inline-flex min-h-[38px] items-center rounded-[8px] px-3 py-1.5 text-sm font-medium no-underline transition-colors ${
+                isActive ? "bg-surface-muted text-ink font-semibold" : "text-muted hover:text-ink"
               }`
             }
           >
@@ -41,8 +39,8 @@ export function SiteHeader({ onOpenSearch }) {
           <NavLink
             to="/tools"
             className={({ isActive }) =>
-              `inline-flex min-h-[40px] items-center rounded-[10px] px-3 py-1.5 text-sm font-semibold transition-colors ${
-                isActive ? "bg-primary text-white" : "text-muted hover:text-ink"
+              `inline-flex min-h-[38px] items-center rounded-[8px] px-3 py-1.5 text-sm font-medium no-underline transition-colors ${
+                isActive ? "bg-[#191A1C] text-[#F4F0E7]" : "text-muted hover:text-ink"
               }`
             }
           >
@@ -53,13 +51,13 @@ export function SiteHeader({ onOpenSearch }) {
               key={cat.id}
               to={`/category/${cat.id}`}
               className={({ isActive }) =>
-                `inline-flex min-h-[40px] items-center gap-2 rounded-[10px] px-3 py-1.5 text-sm font-semibold transition-colors ${
-                  isActive ? "bg-surface-2 text-ink" : "text-muted hover:text-ink"
+                `inline-flex min-h-[38px] items-center gap-1.5 rounded-[8px] px-3 py-1.5 text-sm font-medium no-underline transition-colors ${
+                  isActive ? "bg-surface-muted text-ink font-semibold" : "text-muted hover:text-ink"
                 }`
               }
             >
               <span
-                className="h-2 w-2 rounded-full"
+                className="h-2 w-2 rounded-full border border-ink/40"
                 style={{ backgroundColor: cat.fill }}
                 aria-hidden="true"
               />
@@ -69,8 +67,8 @@ export function SiteHeader({ onOpenSearch }) {
           <NavLink
             to="/about"
             className={({ isActive }) =>
-              `inline-flex min-h-[40px] items-center rounded-[10px] px-3 py-1.5 text-sm font-semibold transition-colors ${
-                isActive ? "bg-surface-2 text-ink" : "text-muted hover:text-ink"
+              `inline-flex min-h-[38px] items-center rounded-[8px] px-3 py-1.5 text-sm font-medium no-underline transition-colors ${
+                isActive ? "bg-surface-muted text-ink font-semibold" : "text-muted hover:text-ink"
               }`
             }
           >
@@ -82,13 +80,13 @@ export function SiteHeader({ onOpenSearch }) {
           <button
             type="button"
             onClick={onOpenSearch}
-            className="inline-flex min-h-[44px] items-center gap-2 rounded-[12px] border border-line bg-surface px-3.5 py-2 text-sm font-semibold text-muted transition-colors hover:border-ink hover:text-ink"
+            className="inline-flex min-h-[40px] items-center gap-2 rounded-[10px] border border-ink bg-surface px-3 py-1.5 text-sm font-medium text-ink transition-colors hover:bg-surface-muted"
           >
             <Search className="h-4 w-4" aria-hidden="true" />
             <span className="sr-only sm:not-sr-only">Search</span>
             <kbd
               aria-hidden="true"
-              className="hidden rounded border border-line bg-surface-2 px-1.5 py-0.5 font-mono text-[11px] text-muted md:inline"
+              className="hidden rounded border border-line bg-surface-muted px-1.5 py-0.5 font-mono text-[11px] text-muted md:inline"
             >
               Ctrl+K
             </kbd>
@@ -98,7 +96,7 @@ export function SiteHeader({ onOpenSearch }) {
             type="button"
             onClick={toggleTheme}
             aria-label={isDark ? "Switch to light mode" : "Switch to dark mode"}
-            className="inline-flex min-h-[44px] min-w-[44px] items-center justify-center rounded-[12px] border border-line bg-surface text-ink transition-colors hover:border-ink"
+            className="inline-flex min-h-[40px] min-w-[40px] items-center justify-center rounded-[10px] border border-line bg-surface text-ink transition-colors hover:border-ink"
           >
             {isDark ? (
               <Sun className="h-4 w-4" aria-hidden="true" />
@@ -112,7 +110,7 @@ export function SiteHeader({ onOpenSearch }) {
             onClick={() => setMobileOpen((v) => !v)}
             aria-expanded={mobileOpen}
             aria-label={mobileOpen ? "Close menu" : "Open menu"}
-            className="inline-flex min-h-[44px] min-w-[44px] items-center justify-center rounded-[12px] border border-line bg-surface text-ink lg:hidden"
+            className="inline-flex min-h-[40px] min-w-[40px] items-center justify-center rounded-[10px] border border-line bg-surface text-ink lg:hidden"
           >
             {mobileOpen ? (
               <X className="h-5 w-5" aria-hidden="true" />
@@ -124,19 +122,19 @@ export function SiteHeader({ onOpenSearch }) {
       </div>
 
       {mobileOpen && (
-        <div className="border-t border-line bg-surface px-4 py-4 lg:hidden">
+        <div className="border-t border-line bg-surface px-4 py-3 lg:hidden">
           <nav aria-label="Mobile navigation" className="grid gap-1">
             <Link
               to="/"
               onClick={() => setMobileOpen(false)}
-              className="flex min-h-[44px] items-center rounded-[12px] px-3 font-semibold text-ink hover:bg-surface-2"
+              className="flex min-h-[44px] items-center rounded-[8px] px-3 text-sm font-medium text-ink no-underline hover:bg-surface-muted"
             >
               Home
             </Link>
             <Link
               to="/tools"
               onClick={() => setMobileOpen(false)}
-              className="flex min-h-[44px] items-center rounded-[12px] px-3 font-semibold text-ink hover:bg-surface-2"
+              className="flex min-h-[44px] items-center rounded-[8px] px-3 text-sm font-medium text-ink no-underline hover:bg-surface-muted"
             >
               Explore Tools
             </Link>
@@ -145,10 +143,10 @@ export function SiteHeader({ onOpenSearch }) {
                 key={cat.id}
                 to={`/category/${cat.id}`}
                 onClick={() => setMobileOpen(false)}
-                className="flex min-h-[44px] items-center gap-2.5 rounded-[12px] px-3 font-semibold text-ink hover:bg-surface-2"
+                className="flex min-h-[44px] items-center gap-2 rounded-[8px] px-3 text-sm font-medium text-ink no-underline hover:bg-surface-muted"
               >
                 <span
-                  className="h-2.5 w-2.5 rounded-full"
+                  className="h-2.5 w-2.5 rounded-full border border-ink/40"
                   style={{ backgroundColor: cat.fill }}
                   aria-hidden="true"
                 />
@@ -158,7 +156,7 @@ export function SiteHeader({ onOpenSearch }) {
             <Link
               to="/about"
               onClick={() => setMobileOpen(false)}
-              className="flex min-h-[44px] items-center rounded-[12px] px-3 font-semibold text-ink hover:bg-surface-2"
+              className="flex min-h-[44px] items-center rounded-[8px] px-3 text-sm font-medium text-ink no-underline hover:bg-surface-muted"
             >
               About
             </Link>

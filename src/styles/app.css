@@ -1,86 +1,80 @@
 @import "tailwindcss";
-@import "@fontsource/gabarito/600.css";
-@import "@fontsource/gabarito/700.css";
-@import "@fontsource/gabarito/800.css";
-@import "@fontsource/figtree/400.css";
-@import "@fontsource/figtree/500.css";
-@import "@fontsource/figtree/600.css";
-@import "@fontsource/figtree/700.css";
+@import "@fontsource/space-grotesk/500.css";
+@import "@fontsource/space-grotesk/700.css";
+@import "@fontsource/dm-sans/400.css";
+@import "@fontsource/dm-sans/500.css";
+@import "@fontsource/dm-sans/700.css";
+@import "@fontsource/instrument-serif/400-italic.css";
 @import "@fontsource/jetbrains-mono/400.css";
 @import "@fontsource/jetbrains-mono/500.css";
 @import "@fontsource/jetbrains-mono/600.css";
 
 @theme {
-  --font-display: "Gabarito", ui-sans-serif, system-ui, sans-serif;
-  --font-sans: "Figtree", ui-sans-serif, system-ui, sans-serif;
+  --font-display: "Space Grotesk", ui-sans-serif, system-ui, sans-serif;
+  --font-sans: "DM Sans", ui-sans-serif, system-ui, sans-serif;
+  --font-serif-italic: "Instrument Serif", Georgia, serif;
   --font-mono: "JetBrains Mono", ui-monospace, SFMono-Regular, monospace;
 
-  --color-bg: var(--th-bg);
-  --color-surface: var(--th-surface);
-  --color-surface-2: var(--th-surface-2);
+  --color-bg: var(--th-paper);
+  --color-surface: var(--th-white);
+  --color-surface-muted: var(--th-paper-muted);
   --color-ink: var(--th-ink);
   --color-muted: var(--th-muted);
   --color-line: var(--th-line);
-  --color-primary: var(--th-primary);
-  --color-highlight: var(--th-highlight);
+  --color-primary: var(--th-cobalt);
+  --color-accent-soft: var(--th-accent-soft);
+  --color-coral: #F05B3F;
+  --color-cobalt: #365DCE;
+  --color-butter: #F3CF4D;
+  --color-mint: #A9D2BD;
   --color-success: var(--th-success);
   --color-warning: var(--th-warning);
   --color-error: var(--th-error);
-
-  --color-charcoal: #111115;
-  --color-lime: #C8FF2E;
-  --color-violet: #8B5CF6;
-  --color-coral: #FF6B4A;
-  --color-mint: #34D399;
-  --color-lavender: #DDD6FE;
-
-  --radius-control: 12px;
-  --radius-card: 20px;
 }
 
 :root {
-  --th-bg: #FAF8F3;
-  --th-surface: #FFFFFF;
-  --th-surface-2: #F2EFE6;
-  --th-ink: #111115;
-  --th-muted: #585666;
-  --th-line: #E2DDD0;
-  --th-primary: #6D4AFF;
-  --th-highlight: #C8FF2E;
-  --th-success: #046C4E;
-  --th-warning: #8A5200;
-  --th-error: #B91C1C;
+  --th-ink: #191A1C;
+  --th-paper: #F4F0E7;
+  --th-paper-muted: #EAE4D7;
+  --th-white: #FFFFFF;
+  --th-muted: #56544E;
+  --th-line: #D6D0C2;
+  --th-cobalt: #365DCE;
+  --th-accent-soft: #E5EBF9;
+  --th-success: #1E6B48;
+  --th-warning: #8A5A00;
+  --th-error: #B92B1D;
 
-  --th-shadow-soft: 0 10px 30px -12px rgba(17, 17, 21, 0.12);
-  --th-shadow-offset: 4px 4px 0 #111115;
+  --th-shadow-card: 3px 3px 0 #191A1C;
+  --th-shadow-hover: 5px 5px 0 #191A1C;
   color-scheme: light;
 }
 
 [data-theme="dark"] {
-  --th-bg: #0D0D12;
-  --th-surface: #16161E;
-  --th-surface-2: #1F1F2B;
-  --th-ink: #FAF8F3;
-  --th-muted: #A6A3B8;
-  --th-line: #2A2A38;
-  --th-primary: #9D85FF;
-  --th-highlight: #C8FF2E;
-  --th-success: #34D399;
-  --th-warning: #FBBF24;
-  --th-error: #FF8A80;
+  --th-ink: #F4F0E7;
+  --th-paper: #141518;
+  --th-paper-muted: #1E2025;
+  --th-white: #1A1C20;
+  --th-muted: #A7A39A;
+  --th-line: #2F323A;
+  --th-cobalt: #6A8BFF;
+  --th-accent-soft: #22283A;
+  --th-success: #6BC497;
+  --th-warning: #F3CF4D;
+  --th-error: #FF8A7A;
 
-  --th-shadow-soft: 0 16px 36px -14px rgba(0, 0, 0, 0.55);
-  --th-shadow-offset: 4px 4px 0 #000000;
+  --th-shadow-card: 3px 3px 0 #000000;
+  --th-shadow-hover: 5px 5px 0 #000000;
   color-scheme: dark;
 }
 
 html,
 body {
-  background-color: var(--th-bg);
+  background-color: var(--th-paper);
   color: var(--th-ink);
   font-family: var(--font-sans);
   font-size: 16px;
-  line-height: 1.5;
+  line-height: 1.55;
   overflow-x: clip;
   -webkit-font-smoothing: antialiased;
 }
@@ -93,59 +87,99 @@ h4,
   font-family: var(--font-display);
 }
 
+.font-editorial {
+  font-family: var(--font-serif-italic);
+  font-style: italic;
+}
+
 :focus-visible {
-  outline: 3px solid var(--th-primary);
+  outline: 3px solid var(--th-cobalt);
   outline-offset: 2px;
 }
 
-.workbench-shadow {
-  box-shadow: var(--th-shadow-offset);
-}
-
 .studio-shadow {
-  box-shadow: var(--th-shadow-soft);
+  box-shadow: var(--th-shadow-card);
 }
 
-.studio-grid-bg {
-  background-image:
-    linear-gradient(to right, rgba(255, 255, 255, 0.05) 1px, transparent 1px),
-    linear-gradient(to bottom, rgba(255, 255, 255, 0.05) 1px, transparent 1px);
-  background-size: 40px 40px;
+/* W3C / UC Berkeley Accessible Block-Link Card Pattern */
+.th-card {
+  position: relative;
+  box-shadow: var(--th-shadow-card);
+  transition:
+    transform 160ms cubic-bezier(0.22, 1, 0.36, 1),
+    box-shadow 160ms ease,
+    border-color 160ms ease,
+    background-color 160ms ease;
 }
 
-.hero-aura {
-  background-image:
-    radial-gradient(circle 520px at 18% 20%, rgba(124, 92, 255, 0.24), transparent 65%),
-    radial-gradient(circle 420px at 84% 75%, rgba(200, 255, 46, 0.14), transparent 65%);
+.th-card:hover {
+  transform: translate(-1px, -2px);
+  box-shadow: var(--th-shadow-hover);
 }
 
-.receipt-tape {
-  background-image: radial-gradient(circle at 8px 0, var(--th-bg) 5px, transparent 5.5px);
-  background-size: 16px 10px;
-  background-repeat: repeat-x;
+.th-card:has(.th-card-link:focus-visible) {
+  outline: 3px solid var(--th-cobalt);
+  outline-offset: 2px;
 }
 
-@keyframes th-float {
+.th-card-link,
+.th-card-link:link,
+.th-card-link:visited,
+.th-card-link:hover,
+.th-card-link:active,
+.th-card-link:focus {
+  text-decoration: none;
+}
+
+.th-card-link:focus-visible {
+  outline: none;
+}
+
+.th-card-link::after {
+  content: "";
+  position: absolute;
+  inset: 0;
+  border-radius: inherit;
+  z-index: 1;
+  cursor: pointer;
+}
+
+/* Seamless editorial marquee */
+@keyframes th-marquee-scroll {
+  0% {
+    transform: translate3d(0, 0, 0);
+  }
+  100% {
+    transform: translate3d(-50%, 0, 0);
+  }
+}
+
+.th-marquee-track {
+  display: flex;
+  width: max-content;
+  animation: th-marquee-scroll 28s linear infinite;
+}
+
+.th-marquee-wrap:hover .th-marquee-track {
+  animation-play-state: paused;
+}
+
+@keyframes th-float-gentle {
   0%,
   100% {
     transform: translate3d(0, 0, 0);
   }
   50% {
-    transform: translate3d(0, -8px, 0);
+    transform: translate3d(0, -6px, 0);
   }
 }
 
-.th-float-slow {
-  animation: th-float 7s ease-in-out infinite;
+.th-float-gentle {
+  animation: th-float-gentle 6.5s ease-in-out infinite;
 }
 
-.th-float-slower {
-  animation: th-float 9s ease-in-out infinite;
-}
-
-.th-tab-hidden .th-float-slow,
-.th-tab-hidden .th-float-slower {
-  animation-play-state: paused;
+.th-float-gentle-alt {
+  animation: th-float-gentle 8s ease-in-out infinite;
 }
 
 @keyframes th-shake {
@@ -155,42 +189,16 @@ h4,
   }
   20%,
   60% {
-    transform: translateX(-5px);
+    transform: translateX(-4px);
   }
   40%,
   80% {
-    transform: translateX(5px);
+    transform: translateX(4px);
   }
 }
 
 .th-error-shake {
-  animation: th-shake 280ms ease-in-out 1;
-}
-
-.th-card-surface {
-  position: relative;
-  transition: transform 180ms cubic-bezier(0.22, 1, 0.36, 1), border-color 180ms ease, box-shadow 180ms ease;
-}
-
-.th-card-surface::before {
-  content: "";
-  position: absolute;
-  inset: 0;
-  border-radius: inherit;
-  background: radial-gradient(
-    circle 260px at var(--flood-x, 50%) var(--flood-y, 50%),
-    var(--card-fill, #C8FF2E),
-    transparent 72%
-  );
-  opacity: 0;
-  transition: opacity 220ms ease;
-  pointer-events: none;
-  z-index: 0;
-}
-
-.th-card-surface:hover::before,
-.th-card-surface:focus-within::before {
-  opacity: 0.16;
+  animation: th-shake 240ms ease-in-out 1;
 }
 
 @media (prefers-reduced-motion: reduce) {
@@ -202,11 +210,17 @@ h4,
     transition-duration: 0.01ms !important;
     scroll-behavior: auto !important;
   }
-  .th-float-slow,
-  .th-float-slower {
+  .th-marquee-track {
+    animation: none !important;
+    width: auto;
+    flex-wrap: wrap;
+    justify-content: center;
+  }
+  .th-float-gentle,
+  .th-float-gentle-alt {
     animation: none !important;
   }
-  .th-card-surface {
-    transform: none !important;
+  .th-card:hover {
+    transform: none;
   }
 }

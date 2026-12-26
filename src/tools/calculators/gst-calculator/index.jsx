@@ -62,7 +62,7 @@ export default function GstCalculator() {
             <button
               type="button"
               onClick={handleExample}
-              className="inline-flex min-h-[44px] items-center gap-2 rounded-[12px] border-[1.5px] border-ink bg-marigold px-3.5 py-2 text-sm font-semibold text-[#14123A]"
+              className="inline-flex min-h-[40px] items-center gap-2 rounded-[10px] border border-primary/30 bg-accent-soft px-3.5 py-2 text-sm font-medium text-primary"
             >
               <Sparkles className="h-4 w-4" aria-hidden="true" />
               Try an example
@@ -121,10 +121,10 @@ export default function GstCalculator() {
                     type="button"
                     aria-pressed={active}
                     onClick={() => setRate(String(preset))}
-                    className={`min-h-[44px] rounded-[12px] border-[1.5px] px-4 py-2 font-mono text-sm font-semibold ${
+                    className={`min-h-[40px] rounded-[10px] border px-4 py-2 font-mono text-sm font-medium ${
                       active
-                        ? "border-ink bg-highlight text-[#17161D]"
-                        : "border-line bg-bg text-ink hover:border-ink"
+                        ? "border-primary/40 bg-accent-soft text-primary"
+                        : "border-line bg-surface-muted text-ink hover:border-ink/30"
                     }`}
                   >
                     {preset}%

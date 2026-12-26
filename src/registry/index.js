@@ -1,4 +1,4 @@
-import { categories, categoryById, taskChips } from "./categories.js";
+import { categories, categoryById } from "./categories.js";
 import { tools as rawTools } from "./tools.js";
 import { validateRegistry } from "./validate.js";
 
@@ -21,4 +21,4 @@ export function getRelatedTools(tool, limit = 3) {
     .slice(0, limit);
 }
 
-export { categories, categoryById, taskChips };
+export { categories, categoryById };

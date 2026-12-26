@@ -65,7 +65,7 @@ export default function PomodoroTimer() {
   const [notifyEnabled, setNotifyEnabled] = useState(false);
   const [notifyNote, setNotifyNote] = useState("");
   const audioCtxRef = useRef(null);
-  const originalTitleRef = useRef(typeof document !== "undefined" ? document.title : "Tools Hub");
+  const originalTitleRef = useRef(typeof document !== "undefined" ? document.title : "ToolsRoom");
 
   const remainingMs = state.running
     ? computeRemainingMs(state.endAt, now)
@@ -128,7 +128,7 @@ export default function PomodoroTimer() {
   useEffect(() => {
     if (typeof document === "undefined") return undefined;
     const saved = originalTitleRef.current;
-    document.title = `${formatMmSs(remainingMs)} · ${phaseLabel} — Tools Hub`;
+    document.title = `${formatMmSs(remainingMs)} · ${phaseLabel} — ToolsRoom`;
     return () => {
       document.title = saved;
     };
@@ -224,10 +224,10 @@ export default function PomodoroTimer() {
             type="button"
             onClick={handleToggleNotifications}
             aria-pressed={notifyEnabled}
-            className={`inline-flex min-h-[44px] items-center gap-2 rounded-[12px] border-[1.5px] px-3.5 py-2 text-sm font-semibold ${
+            className={`inline-flex min-h-[40px] items-center gap-2 rounded-[10px] border px-3.5 py-2 text-sm font-medium ${
               notifyEnabled
-                ? "border-ink bg-highlight text-[#17161D]"
-                : "border-line bg-bg text-ink hover:border-ink"
+                ? "border-primary/40 bg-accent-soft text-primary"
+                : "border-line bg-surface-muted text-ink hover:border-ink/30"
             }`}
           >
             <Bell className="h-4 w-4" aria-hidden="true" />
@@ -259,7 +259,7 @@ export default function PomodoroTimer() {
                     cy="104"
                     r={radius}
                     fill="none"
-                    stroke={state.phase === "focus" ? "#6D4AFF" : "#34D399"}
+                    stroke={state.phase === "focus" ? "#F05B3F" : "#365DCE"}
                     strokeWidth="10"
                     strokeDasharray={circumference}
                     strokeDashoffset={dashOffset}
@@ -288,7 +288,7 @@ export default function PomodoroTimer() {
               <button
                 type="button"
                 onClick={handlePause}
-                className="inline-flex min-h-[44px] items-center gap-2 rounded-[12px] border-[1.5px] border-ink bg-highlight px-6 py-2.5 font-semibold text-[#17161D]"
+                className="inline-flex min-h-[44px] items-center gap-2 rounded-[10px] border border-primary/40 bg-accent-soft px-6 py-2.5 font-medium text-primary"
               >
                 <Pause className="h-4 w-4" aria-hidden="true" />
                 Pause

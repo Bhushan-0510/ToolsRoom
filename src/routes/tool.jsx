@@ -118,34 +118,39 @@ export default function ToolRoute() {
           <nav aria-label="Breadcrumb" className="text-sm text-muted">
             <ol className="flex flex-wrap items-center gap-2">
               <li>
-                <Link to="/" className="hover:text-ink hover:underline">
+                <Link to="/" className="no-underline hover:text-ink">
                   Home
                 </Link>
               </li>
               <li aria-hidden="true">/</li>
               <li>
-                <Link to={`/category/${tool.category}`} className="hover:text-ink hover:underline">
+                <Link to={`/category/${tool.category}`} className="no-underline hover:text-ink">
                   {cat?.name}
                 </Link>
               </li>
               <li aria-hidden="true">/</li>
-              <li className="font-semibold text-ink">{tool.name}</li>
+              <li className="font-medium text-ink">{tool.name}</li>
             </ol>
           </nav>
         </div>
 
-        <div className="mt-4 flex flex-wrap items-start justify-between gap-4">
+        <div className="mt-5 flex flex-wrap items-start justify-between gap-4 border-b border-line pb-5">
           <div className="flex items-start gap-3.5">
             <span
-              className="mt-1 flex h-12 w-12 shrink-0 items-center justify-center rounded-[12px] border border-ink"
-              style={{ backgroundColor: cat?.fill, color: cat?.textOnFill || "#111115" }}
+              className="mt-0.5 flex h-11 w-11 shrink-0 items-center justify-center rounded-[10px] border border-ink"
+              style={{
+                backgroundColor: cat?.fill || "#F3CF4D",
+                color: cat?.textOnFill || "#191A1C",
+              }}
             >
-              <ToolIcon name={tool.icon} className="h-6 w-6" />
+              <ToolIcon name={tool.icon} className="h-5 w-5" />
             </span>
             <div>
-              <h1 className="font-display text-3xl font-extrabold sm:text-4xl">{tool.action}</h1>
-              <p className="mt-1 max-w-2xl text-base text-muted">
-                {tool.name} — {tool.description}
+              <h1 className="font-display text-2xl font-bold tracking-tight text-ink sm:text-3xl">
+                {tool.name}
+              </h1>
+              <p className="mt-1 max-w-2xl text-sm text-muted sm:text-base">
+                {tool.description}
               </p>
             </div>
           </div>
@@ -153,7 +158,7 @@ export default function ToolRoute() {
           <FavoriteButton
             active={hydrated && isFavorite(tool.id)}
             onToggle={() => toggleFavorite(tool.id)}
-            toolName={tool.action}
+            toolName={tool.name}
           />
         </div>
 
@@ -166,14 +171,14 @@ export default function ToolRoute() {
                   fallback={
                     <div
                       aria-busy="true"
-                      className="h-64 animate-pulse rounded-[20px] border-[1.5px] border-line bg-surface"
+                      className="h-64 animate-pulse rounded-[12px] border border-line bg-surface"
                     />
                   }
                 >
                   {createElement(ToolComponent)}
                 </Suspense>
               ) : (
-                <div className="h-64 rounded-[20px] border-[1.5px] border-line bg-surface p-6 text-muted">
+                <div className="h-64 rounded-[12px] border border-line bg-surface p-6 text-sm text-muted">
                   Preparing workspace…
                 </div>
               )}
@@ -181,29 +186,29 @@ export default function ToolRoute() {
           </div>
 
           {/* Info Column */}
-          <aside className="space-y-6 lg:col-span-4">
-            <div className="rounded-[20px] border border-[#2C2C3A] bg-[#111115] p-5 text-[#FAF8F3]">
-              <div className="flex items-center gap-2 font-display text-base font-bold text-[#34D399]">
-                <ShieldCheck className="h-5 w-5" aria-hidden="true" />
+          <aside className="space-y-5 lg:col-span-4">
+            <div className="studio-shadow rounded-[12px] border border-ink bg-[#A9D2BD] p-4 text-[#191A1C]">
+              <div className="flex items-center gap-2 font-display text-sm font-bold">
+                <ShieldCheck className="h-4 w-4" aria-hidden="true" />
                 <span>Your input stays in this browser</span>
               </div>
-              <p className="mt-1.5 text-sm text-[#A6A3B8]">
+              <p className="mt-1.5 text-xs leading-relaxed text-[#191A1C]/85">
                 All calculations and file processing run locally on your device. Nothing is uploaded or stored on a server.
               </p>
             </div>
 
-            <section className="rounded-[20px] border-[1.5px] border-line bg-surface p-5">
-              <h2 className="font-display text-lg font-bold">How it works</h2>
+            <section className="rounded-[12px] border border-line bg-surface p-5">
+              <h2 className="text-base font-semibold text-ink">How it works</h2>
               <p className="mt-2 text-sm leading-relaxed text-muted">{tool.content.howItWorks}</p>
             </section>
 
             {tool.content.faq.length > 0 && (
-              <section className="rounded-[20px] border-[1.5px] border-line bg-surface p-5">
-                <h2 className="font-display text-lg font-bold">FAQ</h2>
+              <section className="rounded-[12px] border border-line bg-surface p-5">
+                <h2 className="text-base font-semibold text-ink">FAQ</h2>
                 <dl className="mt-3 space-y-4">
                   {tool.content.faq.map((item, idx) => (
                     <div key={idx}>
-                      <dt className="text-sm font-semibold text-ink">{item.q}</dt>
+                      <dt className="text-sm font-medium text-ink">{item.q}</dt>
                       <dd className="mt-1 text-sm text-muted">{item.a}</dd>
                     </div>
                   ))}
@@ -214,8 +219,8 @@ export default function ToolRoute() {
         </div>
 
         {related.length > 0 && (
-          <section aria-labelledby="related-heading" className="mt-12 border-t-[1.5px] border-line pt-8">
-            <h2 id="related-heading" className="font-display text-2xl font-extrabold">
+          <section aria-labelledby="related-heading" className="mt-12 border-t border-line pt-8">
+            <h2 id="related-heading" className="text-xl font-semibold tracking-tight">
               More in {cat?.name}
             </h2>
             <div className="mt-4 grid gap-4 sm:grid-cols-2 lg:grid-cols-3">
