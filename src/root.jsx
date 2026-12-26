@@ -9,6 +9,8 @@ import {
 } from "react-router";
 import "./styles/app.css";
 import { siteConfig } from "./site.config.js";
+import { NavigationHistoryProvider } from "./hooks/useNavigationHistory.js";
+import { SmartPayloadProvider } from "./hooks/useSmartPayload.js";
 
 const THEME_INIT_SCRIPT = `(function(){try{var t=localStorage.getItem('th:v1:theme');if(t==='dark'||t==='light'){document.documentElement.setAttribute('data-theme',t);}else if(window.matchMedia&&window.matchMedia('(prefers-color-scheme: dark)').matches){document.documentElement.setAttribute('data-theme','dark');}}catch(e){}})();`;
 
@@ -26,7 +28,7 @@ export function Layout({ children }) {
       <body className="min-h-screen bg-bg text-ink antialiased">
         <a
           href="#main-content"
-          className="sr-only focus:not-sr-only focus:fixed focus:top-3 focus:left-3 focus:z-50 focus:rounded-[12px] focus:border-[1.5px] focus:border-ink focus:bg-highlight focus:px-4 focus:py-2 focus:font-semibold focus:text-[#17161D]"
+          className="sr-only focus:not-sr-only focus:fixed focus:top-3 focus:left-3 focus:z-50 focus:rounded-[12px] focus:border-[1.5px] focus:border-ink focus:bg-marigold focus:px-4 focus:py-2 focus:font-semibold focus:text-[#14123A]"
         >
           Skip to main content
         </a>
@@ -39,7 +41,13 @@ export function Layout({ children }) {
 }
 
 export default function Root() {
-  return <Outlet />;
+  return (
+    <NavigationHistoryProvider>
+      <SmartPayloadProvider>
+        <Outlet />
+      </SmartPayloadProvider>
+    </NavigationHistoryProvider>
+  );
 }
 
 export function ErrorBoundary({ error }) {
@@ -56,15 +64,13 @@ export function ErrorBoundary({ error }) {
   return (
     <main id="main-content" className="mx-auto max-w-[1200px] px-4 py-16 sm:px-6">
       <div className="rounded-[20px] border-[1.5px] border-line bg-surface p-8">
-        <p className="font-mono text-sm font-semibold uppercase tracking-wide text-muted">
-          {siteConfig.brandName}
-        </p>
+        <p className="font-display text-sm font-bold text-muted">{siteConfig.brandName}</p>
         <h1 className="mt-2 font-display text-3xl font-bold">{title}</h1>
         <p className="mt-3 text-muted">{message}</p>
         <div className="mt-6 flex flex-wrap gap-3">
           <Link
             to="/"
-            className="inline-flex min-h-[44px] items-center rounded-[12px] border-[1.5px] border-ink bg-primary px-5 py-2.5 font-semibold text-white"
+            className="inline-flex min-h-[44px] items-center rounded-[12px] border-[1.5px] border-ink bg-cobalt px-5 py-2.5 font-semibold text-white"
           >
             Back to home
           </Link>

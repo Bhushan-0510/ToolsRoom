@@ -1,5 +1,6 @@
 import { useEffect, useId, useRef, useState } from "react";
-import { RotateCcw } from "lucide-react";
+import { RotateCcw, Sparkles } from "lucide-react";
+import { useSmartPayload } from "../../../hooks/useSmartPayload.js";
 import {
   CopyButton,
   DownloadButton,
@@ -15,10 +16,18 @@ import { FIVE_MB, ONE_MB, processJson } from "./logic.js";
 export default function JsonFormatter() {
   const inputId = useId();
   const outputId = useId();
-  const [input, setInput] = useState('{\n  "tool": "Tools Hub",\n  "local": true\n}');
+  const { consumeSmartPayload } = useSmartPayload();
+  const [initialPayload] = useState(
+    () =>
+      consumeSmartPayload("json-formatter")?.value ??
+      '{\n  "tool": "Tools Hub",\n  "local": true\n}'
+  );
+  const [input, setInput] = useState(initialPayload);
   const [mode, setMode] = useState("format");
   const [indent, setIndent] = useState("2");
-  const [result, setResult] = useState(() => processJson('{\n  "tool": "Tools Hub",\n  "local": true\n}', { mode: "format", indent: "2" }));
+  const [result, setResult] = useState(() =>
+    processJson(initialPayload, { mode: "format", indent: "2" })
+  );
   const [busy, setBusy] = useState(false);
   const workerRef = useRef(null);
   const reqIdRef = useRef(0);
@@ -76,17 +85,31 @@ export default function JsonFormatter() {
       <ToolPanel
         title="JSON Input"
         actions={
-          <button
-            type="button"
-            onClick={() => {
-              setInput("");
-              setResult({ ok: false, error: "Paste JSON or open a .json file to validate or format." });
-            }}
-            className="inline-flex min-h-[44px] items-center gap-2 rounded-[12px] border-[1.5px] border-line bg-bg px-3.5 py-2 text-sm font-semibold text-ink hover:border-ink"
-          >
-            <RotateCcw className="h-4 w-4" aria-hidden="true" />
-            Clear
-          </button>
+          <div className="flex flex-wrap gap-2">
+            <button
+              type="button"
+              onClick={() => {
+                const sample = '{"name":"Tools Hub","local":true,"items":[1,2,3]}';
+                setInput(sample);
+                runProcess(sample, mode, indent);
+              }}
+              className="inline-flex min-h-[44px] items-center gap-2 rounded-[12px] border-[1.5px] border-ink bg-marigold px-3.5 py-2 text-sm font-semibold text-[#14123A]"
+            >
+              <Sparkles className="h-4 w-4" aria-hidden="true" />
+              Try an example
+            </button>
+            <button
+              type="button"
+              onClick={() => {
+                setInput("");
+                setResult({ ok: false, error: "Paste JSON or open a .json file to validate or format." });
+              }}
+              className="inline-flex min-h-[44px] items-center gap-2 rounded-[12px] border-[1.5px] border-line bg-bg px-3.5 py-2 text-sm font-semibold text-ink hover:border-ink"
+            >
+              <RotateCcw className="h-4 w-4" aria-hidden="true" />
+              Clear
+            </button>
+          </div>
         }
       >
         <div className="space-y-4">

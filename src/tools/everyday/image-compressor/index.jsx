@@ -1,5 +1,6 @@
 import { useEffect, useId, useRef, useState } from "react";
 import { RotateCcw } from "lucide-react";
+import { useSmartPayload } from "../../../hooks/useSmartPayload.js";
 import {
   DownloadButton,
   Field,
@@ -61,7 +62,14 @@ export default function ImageCompressor() {
   const qualityId = useId();
   const maxWidthId = useId();
 
-  const [sourceFile, setSourceFile] = useState(null);
+  const { consumeSmartPayload } = useSmartPayload();
+  const [sourceFile, setSourceFile] = useState(() => {
+    const dropped = consumeSmartPayload("image-compressor");
+    if (dropped?.file && validateImageFile(dropped.file).ok) {
+      return dropped.file;
+    }
+    return null;
+  });
   const [outputType, setOutputType] = useState("image/jpeg");
   const [quality, setQuality] = useState(80);
   const [maxWidth, setMaxWidth] = useState("");

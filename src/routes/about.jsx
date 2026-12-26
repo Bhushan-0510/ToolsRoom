@@ -1,6 +1,7 @@
 import { Link } from "react-router";
 import { siteConfig } from "../site.config.js";
 import { PageShell } from "../components/layout/PageShell.jsx";
+import { BackButton } from "../components/layout/BackButton.jsx";
 
 export function meta() {
   return [
@@ -13,8 +14,10 @@ export function meta() {
 export default function AboutRoute() {
   return (
     <PageShell>
-      <div className="mx-auto max-w-[1200px] px-4 py-12 sm:px-6">
-        <div className="max-w-2xl space-y-6">
+      <div className="mx-auto max-w-[1200px] px-4 py-8 sm:px-6">
+        <BackButton fallbackTo="/" fallbackLabel="Back to home" />
+
+        <div className="mt-6 max-w-2xl space-y-6">
           <h1 className="font-display text-4xl font-extrabold">About {siteConfig.brandName}</h1>
           <p className="text-base leading-relaxed text-muted">
             {siteConfig.brandName} is a focused workbench of everyday calculators, text utilities, developer helpers, and media tools. Every utility is engineered to run directly inside your browser using standard Web APIs—without logins, subscriptions, or server round-trips.
@@ -24,7 +27,7 @@ export default function AboutRoute() {
           </p>
           <Link
             to="/tools"
-            className="inline-flex min-h-[44px] items-center rounded-[12px] border-[1.5px] border-ink bg-highlight px-5 py-2 font-semibold text-[#17161D]"
+            className="inline-flex min-h-[44px] items-center rounded-[12px] border-[1.5px] border-ink bg-cobalt px-5 py-2 font-semibold text-white"
           >
             Browse all tools
           </Link>

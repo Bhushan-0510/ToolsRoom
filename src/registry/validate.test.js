@@ -6,6 +6,8 @@ import { validateRegistry } from "./validate.js";
 const validSample = {
   id: "sample-tool",
   name: "Sample Tool",
+  action: "Test a sample tool",
+  example: "1 + 1 = 2",
   description: "A valid sample tool description.",
   category: "calculators",
   route: "/tools/sample-tool",

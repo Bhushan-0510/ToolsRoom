@@ -19,8 +19,8 @@
     "preview": "node scripts/preview-static.js"
   },
   "dependencies": {
-    "@fontsource/bricolage-grotesque": "^5.2.10",
-    "@fontsource/instrument-sans": "^5.2.10",
+    "@fontsource/figtree": "^6.0.0",
+    "@fontsource/gabarito": "^6.0.0",
     "@fontsource/jetbrains-mono": "^5.2.10",
     "@react-router/dev": "^8.5.5",
     "jsonc-parser": "^3.3.1",
@@ -40,7 +40,7 @@
     "@testing-library/react": "^16.3.2",
     "eslint": "^10.2.1",
     "eslint-plugin-react-hooks": "^7.0.1",
-    "globals": "^27.5.1",
+    "globals": "^17.0.0",
     "jsdom": "^29.0.2",
     "jsqr": "^1.4.0",
     "pngjs": "^7.0.0",

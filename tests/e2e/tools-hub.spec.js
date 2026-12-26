@@ -25,7 +25,13 @@ test.describe("Tools Hub E2E", () => {
     page.on("request", (req) => requestedUrls.push(req.url()));
 
     await page.goto("/");
-    await expect(page.getByRole("heading", { level: 1 })).toContainText("Useful tools");
+    await expect(page.getByRole("heading", { level: 1 })).toContainText("What do you want to do?");
+
+    // Verify no horizontal overflow at viewport width
+    const hasOverflow = await page.evaluate(
+      () => document.documentElement.scrollWidth > window.innerWidth
+    );
+    expect(hasOverflow).toBe(false);
 
     // Verify homepage does not request any tool chunk
     const toolChunkRequests = requestedUrls.filter((url) =>
@@ -51,12 +57,13 @@ test.describe("Tools Hub E2E", () => {
     await expect(page).toHaveURL(/\/tools\/gst-calculator/);
   });
 
-  test("favorites, recent tools, and dark theme persist across reload", async ({ page }) => {
+  test("favorites, recent tools, back button, and dark theme persist across reload", async ({ page }) => {
     await page.goto("/tools/gst-calculator");
-    const favBtn = page.getByRole("button", { name: /Save GST Calculator to favorites/i });
+    await expect(page.getByRole("button", { name: /Back to/i })).toBeVisible();
+    const favBtn = page.getByRole("button", { name: /Save Add GST to a price to favorites/i });
     await favBtn.click();
     await expect(
-      page.getByRole("button", { name: /Remove GST Calculator from favorites/i })
+      page.getByRole("button", { name: /Remove Add GST to a price from favorites/i })
     ).toBeVisible();
 
     const themeBtn = page.getByRole("button", { name: /Switch to dark mode/i });
@@ -66,7 +73,7 @@ test.describe("Tools Hub E2E", () => {
     await page.reload();
     await expect(page.locator("html")).toHaveAttribute("data-theme", "dark");
     await expect(
-      page.getByRole("button", { name: /Remove GST Calculator from favorites/i })
+      page.getByRole("button", { name: /Remove Add GST to a price from favorites/i })
     ).toBeVisible();
 
     await page.goto("/");

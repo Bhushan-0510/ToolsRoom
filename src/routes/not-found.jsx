@@ -1,6 +1,7 @@
 import { Link } from "react-router";
 import { siteConfig } from "../site.config.js";
 import { PageShell } from "../components/layout/PageShell.jsx";
+import { BackButton } from "../components/layout/BackButton.jsx";
 
 export function meta() {
   return [
@@ -12,8 +13,10 @@ export function meta() {
 export default function NotFound() {
   return (
     <PageShell>
-      <div className="mx-auto max-w-[1200px] px-4 py-16 sm:px-6">
-        <div className="rounded-[20px] border-[1.5px] border-line bg-surface p-8">
+      <div className="mx-auto max-w-[1200px] px-4 py-8 sm:px-6">
+        <BackButton fallbackTo="/" fallbackLabel="Back to home" />
+
+        <div className="mt-6 rounded-[20px] border-[1.5px] border-line bg-surface p-8">
           <p className="font-mono text-sm font-semibold text-muted">404</p>
           <h1 className="mt-2 font-display text-3xl font-extrabold">Page not found</h1>
           <p className="mt-2 text-muted">
@@ -22,7 +25,7 @@ export default function NotFound() {
           <div className="mt-6 flex flex-wrap gap-3">
             <Link
               to="/"
-              className="inline-flex min-h-[44px] items-center rounded-[12px] border-[1.5px] border-ink bg-primary px-5 py-2.5 font-semibold text-white"
+              className="inline-flex min-h-[44px] items-center rounded-[12px] border-[1.5px] border-ink bg-cobalt px-5 py-2.5 font-semibold text-white"
             >
               Back to home
             </Link>

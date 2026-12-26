@@ -14,13 +14,13 @@ export function SiteHeader({ onOpenSearch }) {
   const isDark = hydrated && theme === "dark";
 
   return (
-    <header className="sticky top-0 z-40 border-b-[1.5px] border-line bg-bg/95 backdrop-blur-none">
+    <header className="sticky top-0 z-40 border-b-[1.5px] border-line bg-bg/95">
       <div className="mx-auto flex max-w-[1200px] items-center justify-between gap-4 px-4 py-3 sm:px-6">
         <Link
           to="/"
           className="inline-flex min-h-[44px] items-center gap-2.5 font-display text-xl font-extrabold tracking-tight text-ink"
         >
-          <span className="flex h-9 w-9 items-center justify-center rounded-[10px] border-[1.5px] border-ink bg-highlight text-[#17161D]">
+          <span className="flex h-9 w-9 items-center justify-center rounded-[10px] border-[1.5px] border-ink bg-cobalt text-white">
             <Wrench className="h-5 w-5" aria-hidden="true" />
           </span>
           <span>{siteConfig.brandName}</span>
@@ -31,7 +31,7 @@ export function SiteHeader({ onOpenSearch }) {
             to="/tools"
             className={({ isActive }) =>
               `inline-flex min-h-[44px] items-center rounded-[12px] px-3 py-2 text-sm font-semibold transition-colors ${
-                isActive ? "bg-surface text-primary" : "text-muted hover:text-ink"
+                isActive ? "bg-cobalt text-white" : "text-muted hover:text-ink"
               }`
             }
           >

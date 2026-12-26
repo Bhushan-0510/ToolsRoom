@@ -1,5 +1,6 @@
 import { siteConfig } from "../site.config.js";
 import { PageShell } from "../components/layout/PageShell.jsx";
+import { BackButton } from "../components/layout/BackButton.jsx";
 
 export function meta() {
   return [
@@ -12,8 +13,10 @@ export function meta() {
 export default function PrivacyRoute() {
   return (
     <PageShell>
-      <div className="mx-auto max-w-[1200px] px-4 py-12 sm:px-6">
-        <div className="max-w-2xl space-y-6">
+      <div className="mx-auto max-w-[1200px] px-4 py-8 sm:px-6">
+        <BackButton fallbackTo="/" fallbackLabel="Back to home" />
+
+        <div className="mt-6 max-w-2xl space-y-6">
           <h1 className="font-display text-4xl font-extrabold">Privacy</h1>
           <p className="text-base leading-relaxed text-muted">
             {siteConfig.brandName} is built to process everything locally on your device. There are no analytics scripts, no third-party trackers, no ads, and no file or text uploads.

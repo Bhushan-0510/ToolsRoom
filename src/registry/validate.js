@@ -37,6 +37,14 @@ export function validateToolEntry(tool, categories, seenIds, seenRoutes) {
     errors.push(`${label}: name is required`);
   }
 
+  if (typeof tool.action !== "string" || !tool.action.trim()) {
+    errors.push(`${label}: action is required`);
+  }
+
+  if (typeof tool.example !== "string" || !tool.example.trim()) {
+    errors.push(`${label}: example is required`);
+  }
+
   if (typeof tool.description !== "string" || !tool.description.trim()) {
     errors.push(`${label}: description is required`);
   } else if (tool.description.length > 160) {

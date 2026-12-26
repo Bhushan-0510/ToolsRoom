@@ -1,5 +1,5 @@
 import { useId, useMemo, useState } from "react";
-import { RotateCcw } from "lucide-react";
+import { RotateCcw, Sparkles } from "lucide-react";
 import {
   CopyButton,
   Field,
@@ -46,19 +46,36 @@ export default function GstCalculator() {
     setSupplyType("intra");
   };
 
+  const handleExample = () => {
+    setAmount("2500");
+    setMode("add");
+    setRate("18");
+    setSupplyType("intra");
+  };
+
   return (
     <div className="space-y-6">
       <ToolPanel
         title="GST Inputs"
         actions={
-          <button
-            type="button"
-            onClick={handleReset}
-            className="inline-flex min-h-[44px] items-center gap-2 rounded-[12px] border-[1.5px] border-line bg-bg px-3.5 py-2 text-sm font-semibold text-ink hover:border-ink"
-          >
-            <RotateCcw className="h-4 w-4" aria-hidden="true" />
-            Reset
-          </button>
+          <div className="flex flex-wrap gap-2">
+            <button
+              type="button"
+              onClick={handleExample}
+              className="inline-flex min-h-[44px] items-center gap-2 rounded-[12px] border-[1.5px] border-ink bg-marigold px-3.5 py-2 text-sm font-semibold text-[#14123A]"
+            >
+              <Sparkles className="h-4 w-4" aria-hidden="true" />
+              Try an example
+            </button>
+            <button
+              type="button"
+              onClick={handleReset}
+              className="inline-flex min-h-[44px] items-center gap-2 rounded-[12px] border-[1.5px] border-line bg-bg px-3.5 py-2 text-sm font-semibold text-ink hover:border-ink"
+            >
+              <RotateCcw className="h-4 w-4" aria-hidden="true" />
+              Reset
+            </button>
+          </div>
         }
       >
         <div className="grid gap-5 sm:grid-cols-2">

@@ -1,5 +1,6 @@
 import { useDeferredValue, useId, useMemo, useState } from "react";
-import { RotateCcw } from "lucide-react";
+import { RotateCcw, Sparkles } from "lucide-react";
+import { useSmartPayload } from "../../../hooks/useSmartPayload.js";
 import {
   CopyButton,
   Field,
@@ -11,7 +12,8 @@ import { countTextStats } from "./logic.js";
 
 export default function WordCounter() {
   const inputId = useId();
-  const [text, setText] = useState("");
+  const { consumeSmartPayload } = useSmartPayload();
+  const [text, setText] = useState(() => consumeSmartPayload("word-counter")?.value ?? "");
   const deferredText = useDeferredValue(text);
 
   const stats = useMemo(() => countTextStats(deferredText), [deferredText]);
@@ -23,7 +25,19 @@ export default function WordCounter() {
       <ToolPanel
         title="Text Input"
         actions={
-          <div className="flex gap-2">
+          <div className="flex flex-wrap gap-2">
+            <button
+              type="button"
+              onClick={() =>
+                setText(
+                  "Tools Hub runs completely inside your browser. Nothing is uploaded, tracked, or stored on a server."
+                )
+              }
+              className="inline-flex min-h-[44px] items-center gap-2 rounded-[12px] border-[1.5px] border-ink bg-marigold px-3.5 py-2 text-sm font-semibold text-[#14123A]"
+            >
+              <Sparkles className="h-4 w-4" aria-hidden="true" />
+              Try an example
+            </button>
             <CopyButton text={text} disabled={!text} label="Copy text" />
             <button
               type="button"

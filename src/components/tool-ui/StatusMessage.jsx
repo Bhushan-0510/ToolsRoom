@@ -5,7 +5,7 @@ export function StatusMessage({ tone = "info", children, className = "" }) {
     info: "border-line bg-bg text-ink",
     success: "border-success bg-surface text-success",
     warning: "border-warning bg-surface text-warning",
-    error: "border-error bg-surface text-error",
+    error: "th-error-shake border-error bg-surface text-error",
   };
 
   return (

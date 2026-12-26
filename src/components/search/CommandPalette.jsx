@@ -1,11 +1,29 @@
 import { useEffect, useMemo, useRef, useState } from "react";
 import { useNavigate } from "react-router";
-import { domAnimation, LazyMotion } from "motion/react";
+import { domMax, LazyMotion } from "motion/react";
 import * as m from "motion/react-m";
 import { ArrowRight, Search, X } from "lucide-react";
 import { activeTools, categoryById } from "../../registry/index.js";
 import { ToolIcon } from "../../registry/icons.js";
-import { searchTools } from "../../utils/search.js";
+import { getClosestTools, searchTools } from "../../utils/search.js";
+
+function HighlightText({ text, query }) {
+  const q = (query || "").trim();
+  if (!q) return text;
+  const tokens = q.split(/\s+/).filter(Boolean).map((t) => t.replace(/[.*+?^${}()|[\]\\]/g, "\\$&"));
+  if (tokens.length === 0) return text;
+  const re = new RegExp(`(${tokens.join("|")})`, "ig");
+  const parts = String(text).split(re);
+  return parts.map((part, idx) =>
+    idx % 2 === 1 ? (
+      <mark key={idx} className="rounded bg-marigold/60 px-0.5 text-[#14123A]">
+        {part}
+      </mark>
+    ) : (
+      part
+    )
+  );
+}
 
 export function CommandPalette({ open, onClose }) {
   const [query, setQuery] = useState("");
@@ -15,7 +33,12 @@ export function CommandPalette({ open, onClose }) {
   const dialogRef = useRef(null);
   const navigate = useNavigate();
 
-  const results = useMemo(() => searchTools(activeTools, query), [query]);
+  const matches = useMemo(() => searchTools(activeTools, query), [query]);
+  const isFallback = query.trim().length > 0 && matches.length === 0;
+  const displayList = useMemo(
+    () => (isFallback ? getClosestTools(activeTools, 4) : matches),
+    [isFallback, matches]
+  );
 
   useEffect(() => {
     if (open) {
@@ -32,7 +55,7 @@ export function CommandPalette({ open, onClose }) {
 
   if (!open) return null;
 
-  const safeIndex = results.length > 0 ? Math.min(activeIndex, results.length - 1) : -1;
+  const safeIndex = displayList.length > 0 ? Math.min(activeIndex, displayList.length - 1) : -1;
 
   const handleSelect = (tool) => {
     setQuery("");
@@ -49,21 +72,21 @@ export function CommandPalette({ open, onClose }) {
     }
     if (e.key === "ArrowDown") {
       e.preventDefault();
-      if (results.length > 0) {
-        setActiveIndex((prev) => (prev + 1) % results.length);
+      if (displayList.length > 0) {
+        setActiveIndex((prev) => (prev + 1) % displayList.length);
       }
       return;
     }
     if (e.key === "ArrowUp") {
       e.preventDefault();
-      if (results.length > 0) {
-        setActiveIndex((prev) => (prev - 1 + results.length) % results.length);
+      if (displayList.length > 0) {
+        setActiveIndex((prev) => (prev - 1 + displayList.length) % displayList.length);
       }
       return;
     }
-    if (e.key === "Enter" && safeIndex >= 0 && results[safeIndex]) {
+    if (e.key === "Enter" && safeIndex >= 0 && displayList[safeIndex]) {
       e.preventDefault();
-      handleSelect(results[safeIndex]);
+      handleSelect(displayList[safeIndex]);
       return;
     }
     if (e.key === "Tab" && dialogRef.current) {
@@ -84,9 +107,9 @@ export function CommandPalette({ open, onClose }) {
   };
 
   return (
-    <LazyMotion features={domAnimation}>
+    <LazyMotion features={domMax}>
       <div
-        className="fixed inset-0 z-50 flex items-start justify-center bg-[#111016]/60 px-4 pt-16 sm:pt-24"
+        className="fixed inset-0 z-50 flex items-start justify-center bg-[#0E0C2B]/70 px-4 pt-16 sm:pt-24"
         onClick={onClose}
       >
         <m.div
@@ -111,7 +134,7 @@ export function CommandPalette({ open, onClose }) {
                 setQuery(e.target.value);
                 setActiveIndex(0);
               }}
-              placeholder="Search tools (e.g. gst, json, qr, compress)…"
+              placeholder="Try “tax”, “shrink photo”, “count letters”, or “timer”…"
               aria-label="Search tools"
               className="w-full bg-transparent text-base text-ink placeholder:text-muted focus:outline-none"
             />
@@ -126,56 +149,49 @@ export function CommandPalette({ open, onClose }) {
           </div>
 
           <div className="max-h-[60vh] overflow-y-auto p-2">
-            {results.length === 0 ? (
-              <div className="p-6 text-center">
-                <p className="font-semibold text-ink">No matching tools found</p>
-                <p className="mt-1 text-sm text-muted">
-                  Try another keyword like &ldquo;gst&rdquo;, &ldquo;json&rdquo;, &ldquo;word&rdquo;, or &ldquo;timer&rdquo;.
-                </p>
+            {isFallback && (
+              <div className="px-3 py-2 text-xs font-semibold text-muted">
+                No exact match for &ldquo;{query}&rdquo; — closest tools:
               </div>
-            ) : (
-              <ul role="listbox" aria-label="Matching tools" className="space-y-1">
-                {results.map((tool, index) => {
-                  const cat = categoryById[tool.category];
-                  const isSelected = index === safeIndex;
-                  return (
-                    <li key={tool.id} role="option" aria-selected={isSelected}>
-                      <button
-                        type="button"
-                        onClick={() => handleSelect(tool)}
-                        onMouseEnter={() => setActiveIndex(index)}
-                        className={`flex w-full items-center gap-3 rounded-[12px] px-3 py-2.5 text-left transition-colors ${
-                          isSelected ? "bg-highlight text-[#17161D]" : "hover:bg-bg"
-                        }`}
-                      >
-                        <span
-                          className="flex h-10 w-10 shrink-0 items-center justify-center rounded-[10px] border-[1.5px] border-ink text-[#17161D]"
-                          style={{ backgroundColor: cat?.fill || "#C6F432" }}
-                        >
-                          <ToolIcon name={tool.icon} className="h-5 w-5" />
-                        </span>
-                        <span className="min-w-0 flex-1">
-                          <span className="block truncate font-display text-base font-bold">
-                            {tool.name}
-                          </span>
-                          <span
-                            className={`block truncate text-xs ${
-                              isSelected ? "text-[#17161D]/80" : "text-muted"
-                            }`}
-                          >
-                            {tool.description}
-                          </span>
-                        </span>
-                        <span className="hidden font-mono text-xs uppercase sm:inline">
-                          {cat?.name}
-                        </span>
-                        <ArrowRight className="h-4 w-4 shrink-0" aria-hidden="true" />
-                      </button>
-                    </li>
-                  );
-                })}
-              </ul>
             )}
+            <m.ul layout role="listbox" aria-label="Matching tools" className="space-y-1">
+              {displayList.map((tool, index) => {
+                const cat = categoryById[tool.category];
+                const isSelected = index === safeIndex;
+                return (
+                  <m.li key={tool.id} layout role="option" aria-selected={isSelected}>
+                    <button
+                      type="button"
+                      onClick={() => handleSelect(tool)}
+                      onMouseEnter={() => setActiveIndex(index)}
+                      className={`flex w-full items-center gap-3 rounded-[12px] px-3 py-2.5 text-left transition-colors ${
+                        isSelected ? "bg-marigold text-[#14123A]" : "hover:bg-bg"
+                      }`}
+                    >
+                      <span
+                        className="flex h-10 w-10 shrink-0 items-center justify-center rounded-[10px] border-[1.5px] border-ink text-[#14123A]"
+                        style={{ backgroundColor: cat?.fill || "#FFB800" }}
+                      >
+                        <ToolIcon name={tool.icon} className="h-5 w-5" />
+                      </span>
+                      <span className="min-w-0 flex-1">
+                        <span className="block truncate font-display text-base font-bold">
+                          <HighlightText text={tool.action} query={query} />
+                        </span>
+                        <span
+                          className={`block truncate text-xs ${
+                            isSelected ? "text-[#14123A]/80" : "text-muted"
+                          }`}
+                        >
+                          <HighlightText text={tool.name} query={query} /> · {tool.example}
+                        </span>
+                      </span>
+                      <ArrowRight className="h-4 w-4 shrink-0" aria-hidden="true" />
+                    </button>
+                  </m.li>
+                );
+              })}
+            </m.ul>
           </div>
         </m.div>
       </div>

@@ -6,6 +6,7 @@ import { getToolComponent } from "../registry/loaders.js";
 import { ToolIcon } from "../registry/icons.js";
 import { siteConfig } from "../site.config.js";
 import { PageShell } from "../components/layout/PageShell.jsx";
+import { BackButton } from "../components/layout/BackButton.jsx";
 import { ToolErrorBoundary } from "../components/common/ErrorBoundary.jsx";
 import { FavoriteButton } from "../components/common/FavoriteButton.jsx";
 import { ToolCard } from "../components/cards/ToolCard.jsx";
@@ -107,43 +108,52 @@ export default function ToolRoute() {
         dangerouslySetInnerHTML={{ __html: JSON.stringify(breadcrumbJsonLd) }}
       />
 
-      <div className="mx-auto max-w-[1200px] px-4 py-8 sm:px-6">
-        <nav aria-label="Breadcrumb" className="text-sm text-muted">
-          <ol className="flex flex-wrap items-center gap-2">
-            <li>
-              <Link to="/" className="hover:text-ink hover:underline">
-                Home
-              </Link>
-            </li>
-            <li aria-hidden="true">/</li>
-            <li>
-              <Link to={`/category/${tool.category}`} className="hover:text-ink hover:underline">
-                {cat?.name}
-              </Link>
-            </li>
-            <li aria-hidden="true">/</li>
-            <li className="font-semibold text-ink">{tool.name}</li>
-          </ol>
-        </nav>
+      <div className="mx-auto max-w-[1200px] px-4 py-6 sm:px-6">
+        <div className="flex flex-wrap items-center gap-3">
+          <BackButton
+            fallbackTo={`/category/${tool.category}`}
+            fallbackLabel={`Back to ${cat?.name || "tools"}`}
+          />
+
+          <nav aria-label="Breadcrumb" className="text-sm text-muted">
+            <ol className="flex flex-wrap items-center gap-2">
+              <li>
+                <Link to="/" className="hover:text-ink hover:underline">
+                  Home
+                </Link>
+              </li>
+              <li aria-hidden="true">/</li>
+              <li>
+                <Link to={`/category/${tool.category}`} className="hover:text-ink hover:underline">
+                  {cat?.name}
+                </Link>
+              </li>
+              <li aria-hidden="true">/</li>
+              <li className="font-semibold text-ink">{tool.name}</li>
+            </ol>
+          </nav>
+        </div>
 
         <div className="mt-4 flex flex-wrap items-start justify-between gap-4">
           <div className="flex items-start gap-3.5">
             <span
-              className="mt-1 flex h-12 w-12 shrink-0 items-center justify-center rounded-[12px] border-[1.5px] border-ink text-[#17161D]"
+              className="mt-1 flex h-12 w-12 shrink-0 items-center justify-center rounded-[12px] border-[1.5px] border-ink text-[#14123A]"
               style={{ backgroundColor: cat?.fill }}
             >
               <ToolIcon name={tool.icon} className="h-6 w-6" />
             </span>
             <div>
-              <h1 className="font-display text-3xl font-extrabold sm:text-4xl">{tool.name}</h1>
-              <p className="mt-1 max-w-2xl text-base text-muted">{tool.description}</p>
+              <h1 className="font-display text-3xl font-extrabold sm:text-4xl">{tool.action}</h1>
+              <p className="mt-1 max-w-2xl text-base text-muted">
+                {tool.name} — {tool.description}
+              </p>
             </div>
           </div>
 
           <FavoriteButton
             active={hydrated && isFavorite(tool.id)}
             onToggle={() => toggleFavorite(tool.id)}
-            toolName={tool.name}
+            toolName={tool.action}
           />
         </div>
 
@@ -172,12 +182,12 @@ export default function ToolRoute() {
 
           {/* Info Column */}
           <aside className="space-y-6 lg:col-span-4">
-            <div className="rounded-[20px] border-[1.5px] border-ink bg-highlight p-5 text-[#17161D]">
+            <div className="rounded-[20px] border-[1.5px] border-ink bg-mint p-5 text-[#14123A]">
               <div className="flex items-center gap-2 font-display text-base font-bold">
                 <ShieldCheck className="h-5 w-5" aria-hidden="true" />
                 <span>Your input stays in this browser</span>
               </div>
-              <p className="mt-1.5 text-sm text-[#17161D]/85">
+              <p className="mt-1.5 text-sm text-[#14123A]/85">
                 All calculations and file processing run locally on your device. Nothing is uploaded or stored on a server.
               </p>
             </div>

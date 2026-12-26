@@ -28,6 +28,7 @@ export function editDistanceWithinOne(a, b) {
 }
 
 function scoreField(text, token, weight) {
+  if (!text) return 0;
   const normalized = text.toLowerCase();
   if (normalized === token) return weight * 4;
   if (normalized.startsWith(token)) return weight * 3;
@@ -38,7 +39,7 @@ function scoreField(text, token, weight) {
   }
   if (normalized.includes(token)) return weight * 1.5;
 
-  if (token.length >= 5) {
+  if (token.length >= 4) {
     for (const w of words) {
       if (w.length >= 4 && editDistanceWithinOne(w, token)) {
         return weight * 1;
@@ -64,7 +65,10 @@ export function searchTools(tools, query, categoryFilter = "") {
     let allTokensMatched = true;
 
     for (const token of tokens) {
-      const nameScore = scoreField(tool.name, token, 100);
+      const nameScore = Math.max(
+        scoreField(tool.name, token, 100),
+        scoreField(tool.action || "", token, 100)
+      );
       const keywordScore = Math.max(
         0,
         ...(tool.keywords || []).map((k) => scoreField(k, token, 50))
@@ -87,4 +91,9 @@ export function searchTools(tools, query, categoryFilter = "") {
 
   scored.sort((a, b) => b.score - a.score || a.tool.name.localeCompare(b.tool.name));
   return scored.map((item) => item.tool);
+}
+
+export function getClosestTools(tools, limit = 4) {
+  const popular = tools.filter((t) => t.popular);
+  return (popular.length > 0 ? popular : tools).slice(0, limit);
 }
