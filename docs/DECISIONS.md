@@ -13,3 +13,9 @@
   - `jsonc-parser`: `3.3.1`
 - **Dev-only QR decoder**: Added `jsqr` and `pngjs` as `devDependencies` (not shipped in client bundle) solely to satisfy the Section 10 requirement: *"PNG and SVG decode to the exact input (add a test with a dev-only decoder)"*.
 - **Fontsource**: Installed `@fontsource/bricolage-grotesque`, `@fontsource/instrument-sans`, and `@fontsource/jetbrains-mono` for self-hosted typography with zero runtime CDN requests.
+
+## 2. CSP & Static Hosting Compromises (2026-12-26)
+
+- **CSP `script-src 'self' 'unsafe-inline'` in `vercel.json`**: React Router 8 framework mode emits inline hydration/manifest scripts in pre-rendered HTML alongside our inline theme-init script in `root.jsx`. Using `'unsafe-inline'` avoids brittle per-route SHA-256 hashes across 20 pre-rendered HTML files while keeping `default-src 'self'`, `connect-src 'self'`, `object-src 'none'`, and `frame-ancestors 'none'` strict.
+- **SEO `localhost` guard**: `scripts/generate-seo.js` warns when `VITE_SITE_URL` defaults to `http://localhost:5173` locally, and aborts with a non-zero exit code when `VERCEL_ENV === "production"` or `STRICT_SEO === "1"`.
+

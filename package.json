@@ -16,7 +16,7 @@
     "test:watch": "vitest",
     "test:e2e": "playwright test",
     "build": "npm run validate && react-router build && node scripts/generate-seo.js",
-    "preview": "vite preview --port 4173"
+    "preview": "node scripts/preview-static.js"
   },
   "dependencies": {
     "@fontsource/bricolage-grotesque": "^5.2.10",

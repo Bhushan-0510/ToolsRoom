@@ -74,6 +74,15 @@ describe("registry validator", () => {
     expect(errors.some((e) => e.includes("seo.title"))).toBe(true);
   });
 
+  it("excludes inactive tools from active list while catching broken entries", () => {
+    const inactive = { ...validSample, id: "draft-tool", route: "/tools/draft-tool", component: "calculators/draft-tool", isActive: false };
+    const broken = { ...validSample, id: "Broken_Id" };
+    const { valid, errors } = validateRegistry([inactive, broken], categories);
+    expect(valid.filter((t) => t.isActive)).toHaveLength(0);
+    expect(valid.some((t) => t.id === "draft-tool")).toBe(true);
+    expect(errors.length).toBeGreaterThan(0);
+  });
+
   it("imports every globbed tool module and asserts a default export function", async () => {
     const modules = import.meta.glob("../tools/**/index.jsx");
     const keys = Object.keys(modules);

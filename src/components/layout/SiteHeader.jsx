@@ -62,11 +62,13 @@ export function SiteHeader({ onOpenSearch }) {
             type="button"
             onClick={onOpenSearch}
             className="inline-flex min-h-[44px] items-center gap-2 rounded-[12px] border-[1.5px] border-line bg-surface px-3.5 py-2 text-sm font-semibold text-muted transition-colors hover:border-ink hover:text-ink"
-            aria-label="Open tool search"
           >
             <Search className="h-4 w-4" aria-hidden="true" />
-            <span className="hidden sm:inline">Search</span>
-            <kbd className="hidden rounded border border-line bg-bg px-1.5 py-0.5 font-mono text-xs text-muted md:inline">
+            <span className="sr-only sm:not-sr-only">Search</span>
+            <kbd
+              aria-hidden="true"
+              className="hidden rounded border border-line bg-bg px-1.5 py-0.5 font-mono text-xs text-muted md:inline"
+            >
               Ctrl+K
             </kbd>
           </button>
