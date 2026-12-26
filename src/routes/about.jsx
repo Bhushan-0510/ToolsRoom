@@ -1,19 +1,35 @@
+import { Link } from "react-router";
 import { siteConfig } from "../site.config.js";
+import { PageShell } from "../components/layout/PageShell.jsx";
 
 export function meta() {
   return [
     { title: `About — ${siteConfig.brandName}` },
-    { name: "description", content: `About ${siteConfig.brandName} and its local-first design.` },
+    { name: "description", content: `Learn how ${siteConfig.brandName} works locally in your browser.` },
+    { tagName: "link", rel: "canonical", href: `${siteConfig.baseUrl}/about` },
   ];
 }
 
 export default function AboutRoute() {
   return (
-    <main id="main-content" className="mx-auto max-w-[1200px] px-4 py-12 sm:px-6">
-      <h1 className="font-display text-4xl font-extrabold">About {siteConfig.brandName}</h1>
-      <p className="mt-4 max-w-2xl text-muted">
-        {siteConfig.brandName} is a collection of fast, browser-based utilities designed to run entirely on your device.
-      </p>
-    </main>
+    <PageShell>
+      <div className="mx-auto max-w-[1200px] px-4 py-12 sm:px-6">
+        <div className="max-w-2xl space-y-6">
+          <h1 className="font-display text-4xl font-extrabold">About {siteConfig.brandName}</h1>
+          <p className="text-base leading-relaxed text-muted">
+            {siteConfig.brandName} is a focused workbench of everyday calculators, text utilities, developer helpers, and media tools. Every utility is engineered to run directly inside your browser using standard Web APIs—without logins, subscriptions, or server round-trips.
+          </p>
+          <p className="text-base leading-relaxed text-muted">
+            Each tool is isolated in its own module and loaded only when you open it, keeping the homepage fast and lightweight.
+          </p>
+          <Link
+            to="/tools"
+            className="inline-flex min-h-[44px] items-center rounded-[12px] border-[1.5px] border-ink bg-highlight px-5 py-2 font-semibold text-[#17161D]"
+          >
+            Browse all tools
+          </Link>
+        </div>
+      </div>
+    </PageShell>
   );
 }

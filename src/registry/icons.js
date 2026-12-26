@@ -1,3 +1,4 @@
+import { createElement } from "react";
 import {
   Braces,
   Calculator,
@@ -32,6 +33,9 @@ export const iconMap = {
   Timer,
 };
 
-export function getIconComponent(name) {
-  return iconMap[name] || Sparkles;
+export function ToolIcon({ name, className = "h-5 w-5" }) {
+  return createElement(iconMap[name] || Sparkles, {
+    className,
+    "aria-hidden": "true",
+  });
 }
