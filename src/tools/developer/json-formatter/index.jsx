@@ -198,8 +198,15 @@ export default function JsonFormatter() {
                   Warning: An integer in this JSON exceeds Number.MAX_SAFE_INTEGER. Reformatting via standard JSON.parse/stringify may alter its precision.
                 </StatusMessage>
               )}
-              <Field id={outputId} label="Formatted output">
-                <TextArea id={outputId} value={result.output} readOnly rows={8} mono />
+              <Field id={outputId} label={`Formatted output (${result.output.split("\n").length} lines · ${result.byteSize} bytes)`}>
+                <TextArea
+                  id={outputId}
+                  value={result.output}
+                  readOnly
+                  rows={10}
+                  mono
+                  className="bg-[#111115] text-[#FAF8F3] border-[#2C2C3A]"
+                />
               </Field>
             </>
           )}

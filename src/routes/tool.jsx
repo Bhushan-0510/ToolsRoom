@@ -137,8 +137,8 @@ export default function ToolRoute() {
         <div className="mt-4 flex flex-wrap items-start justify-between gap-4">
           <div className="flex items-start gap-3.5">
             <span
-              className="mt-1 flex h-12 w-12 shrink-0 items-center justify-center rounded-[12px] border-[1.5px] border-ink text-[#14123A]"
-              style={{ backgroundColor: cat?.fill }}
+              className="mt-1 flex h-12 w-12 shrink-0 items-center justify-center rounded-[12px] border border-ink"
+              style={{ backgroundColor: cat?.fill, color: cat?.textOnFill || "#111115" }}
             >
               <ToolIcon name={tool.icon} className="h-6 w-6" />
             </span>
@@ -182,12 +182,12 @@ export default function ToolRoute() {
 
           {/* Info Column */}
           <aside className="space-y-6 lg:col-span-4">
-            <div className="rounded-[20px] border-[1.5px] border-ink bg-mint p-5 text-[#14123A]">
-              <div className="flex items-center gap-2 font-display text-base font-bold">
+            <div className="rounded-[20px] border border-[#2C2C3A] bg-[#111115] p-5 text-[#FAF8F3]">
+              <div className="flex items-center gap-2 font-display text-base font-bold text-[#34D399]">
                 <ShieldCheck className="h-5 w-5" aria-hidden="true" />
                 <span>Your input stays in this browser</span>
               </div>
-              <p className="mt-1.5 text-sm text-[#14123A]/85">
+              <p className="mt-1.5 text-sm text-[#A6A3B8]">
                 All calculations and file processing run locally on your device. Nothing is uploaded or stored on a server.
               </p>
             </div>

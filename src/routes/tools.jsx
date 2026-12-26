@@ -89,9 +89,9 @@ export default function ToolsRoute() {
               type="button"
               onClick={() => updateParams(query, "", false)}
               aria-pressed={!category && !favoritesOnly}
-              className={`min-h-[44px] rounded-full border-[1.5px] px-4 py-1.5 text-sm font-semibold transition-colors ${
+              className={`min-h-[44px] rounded-full border px-4 py-1.5 text-sm font-semibold transition-colors ${
                 !category && !favoritesOnly
-                  ? "border-ink bg-cobalt text-white"
+                  ? "border-ink bg-[#111115] text-[#C8FF2E]"
                   : "border-line bg-surface text-ink hover:border-ink"
               }`}
             >
@@ -105,9 +105,9 @@ export default function ToolsRoute() {
                   type="button"
                   onClick={() => updateParams(query, selected ? "" : cat.id, false)}
                   aria-pressed={selected}
-                  className={`inline-flex min-h-[44px] items-center gap-2 rounded-full border-[1.5px] px-4 py-1.5 text-sm font-semibold transition-colors ${
+                  className={`inline-flex min-h-[44px] items-center gap-2 rounded-full border px-4 py-1.5 text-sm font-semibold transition-colors ${
                     selected
-                      ? "border-ink bg-cobalt text-white"
+                      ? "border-ink bg-[#111115] text-[#C8FF2E]"
                       : "border-line bg-surface text-ink hover:border-ink"
                   }`}
                 >

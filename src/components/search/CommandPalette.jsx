@@ -16,7 +16,7 @@ function HighlightText({ text, query }) {
   const parts = String(text).split(re);
   return parts.map((part, idx) =>
     idx % 2 === 1 ? (
-      <mark key={idx} className="rounded bg-marigold/60 px-0.5 text-[#14123A]">
+      <mark key={idx} className="rounded bg-[#C8FF2E] px-0.5 text-[#111115]">
         {part}
       </mark>
     ) : (
@@ -109,7 +109,7 @@ export function CommandPalette({ open, onClose }) {
   return (
     <LazyMotion features={domMax}>
       <div
-        className="fixed inset-0 z-50 flex items-start justify-center bg-[#0E0C2B]/70 px-4 pt-16 sm:pt-24"
+        className="fixed inset-0 z-50 flex items-start justify-center bg-[#111115]/75 px-4 pt-16 sm:pt-24"
         onClick={onClose}
       >
         <m.div
@@ -117,14 +117,14 @@ export function CommandPalette({ open, onClose }) {
           role="dialog"
           aria-modal="true"
           aria-label="Search tools"
-          initial={{ opacity: 0, scale: 0.96 }}
+          initial={{ opacity: 0, scale: 0.97 }}
           animate={{ opacity: 1, scale: 1 }}
-          transition={{ duration: 0.18, ease: "easeOut" }}
+          transition={{ duration: 0.16, ease: "easeOut" }}
           onClick={(e) => e.stopPropagation()}
           onKeyDown={handleKeyDown}
-          className="workbench-shadow w-full max-w-xl overflow-hidden rounded-[20px] border-[1.5px] border-ink bg-surface"
+          className="studio-shadow w-full max-w-xl overflow-hidden rounded-[20px] border border-line bg-surface"
         >
-          <div className="flex items-center gap-3 border-b-[1.5px] border-line px-4 py-3">
+          <div className="flex items-center gap-3 border-b border-line px-4 py-3">
             <Search className="h-5 w-5 shrink-0 text-muted" aria-hidden="true" />
             <input
               ref={inputRef}
@@ -165,12 +165,15 @@ export function CommandPalette({ open, onClose }) {
                       onClick={() => handleSelect(tool)}
                       onMouseEnter={() => setActiveIndex(index)}
                       className={`flex w-full items-center gap-3 rounded-[12px] px-3 py-2.5 text-left transition-colors ${
-                        isSelected ? "bg-marigold text-[#14123A]" : "hover:bg-bg"
+                        isSelected ? "bg-[#C8FF2E] text-[#111115]" : "hover:bg-surface-2"
                       }`}
                     >
                       <span
-                        className="flex h-10 w-10 shrink-0 items-center justify-center rounded-[10px] border-[1.5px] border-ink text-[#14123A]"
-                        style={{ backgroundColor: cat?.fill || "#FFB800" }}
+                        className="flex h-10 w-10 shrink-0 items-center justify-center rounded-[10px] border border-ink"
+                        style={{
+                          backgroundColor: cat?.fill || "#C8FF2E",
+                          color: cat?.textOnFill || "#111115",
+                        }}
                       >
                         <ToolIcon name={tool.icon} className="h-5 w-5" />
                       </span>
@@ -180,7 +183,7 @@ export function CommandPalette({ open, onClose }) {
                         </span>
                         <span
                           className={`block truncate text-xs ${
-                            isSelected ? "text-[#14123A]/80" : "text-muted"
+                            isSelected ? "text-[#111115]/80" : "text-muted"
                           }`}
                         >
                           <HighlightText text={tool.name} query={query} /> · {tool.example}

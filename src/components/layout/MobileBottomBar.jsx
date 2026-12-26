@@ -9,13 +9,13 @@ export function MobileBottomBar({ onOpenSearch, favoriteCount = 0 }) {
   return (
     <nav
       aria-label="Mobile quick actions"
-      className="fixed inset-x-0 bottom-0 z-40 border-t-[1.5px] border-line bg-surface/95 px-4 py-1.5 md:hidden"
+      className="fixed inset-x-0 bottom-0 z-40 border-t border-line bg-surface/95 px-4 py-1.5 md:hidden"
     >
       <div className="mx-auto flex max-w-md items-center justify-around gap-2">
         <Link
           to="/"
           className={`flex min-h-[44px] flex-1 flex-col items-center justify-center rounded-[12px] px-3 py-1 text-xs font-semibold ${
-            isHome ? "bg-cobalt text-white" : "text-muted hover:text-ink"
+            isHome ? "bg-[#111115] text-[#C8FF2E]" : "text-muted hover:text-ink"
           }`}
         >
           <Home className="h-4 w-4" aria-hidden="true" />
@@ -34,7 +34,7 @@ export function MobileBottomBar({ onOpenSearch, favoriteCount = 0 }) {
         <Link
           to="/tools?favorites=1"
           className={`flex min-h-[44px] flex-1 flex-col items-center justify-center rounded-[12px] px-3 py-1 text-xs font-semibold ${
-            isFavorites ? "bg-cobalt text-white" : "text-muted hover:text-ink"
+            isFavorites ? "bg-[#111115] text-[#C8FF2E]" : "text-muted hover:text-ink"
           }`}
         >
           <Bookmark className="h-4 w-4" aria-hidden="true" />

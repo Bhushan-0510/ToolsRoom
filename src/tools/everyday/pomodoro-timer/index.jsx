@@ -236,12 +236,49 @@ export default function PomodoroTimer() {
         }
       >
         <div className="text-center">
-          <p
-            aria-live="off"
-            className="font-mono text-6xl font-bold tabular-nums tracking-tight text-ink sm:text-7xl"
-          >
-            {formatMmSs(remainingMs)}
-          </p>
+          {(() => {
+            const totalMs = getPhaseDurationMs(state.phase, state.settings);
+            const progress = totalMs > 0 ? Math.min(1, Math.max(0, 1 - remainingMs / totalMs)) : 0;
+            const radius = 92;
+            const circumference = 2 * Math.PI * radius;
+            const dashOffset = circumference * (1 - progress);
+            return (
+              <div className="relative mx-auto flex h-52 w-52 items-center justify-center">
+                <svg className="h-full w-full -rotate-90" viewBox="0 0 208 208" aria-hidden="true">
+                  <circle
+                    cx="104"
+                    cy="104"
+                    r={radius}
+                    fill="none"
+                    stroke="currentColor"
+                    strokeOpacity="0.12"
+                    strokeWidth="10"
+                  />
+                  <circle
+                    cx="104"
+                    cy="104"
+                    r={radius}
+                    fill="none"
+                    stroke={state.phase === "focus" ? "#6D4AFF" : "#34D399"}
+                    strokeWidth="10"
+                    strokeDasharray={circumference}
+                    strokeDashoffset={dashOffset}
+                    strokeLinecap="round"
+                    style={{ transition: "stroke-dashoffset 250ms linear" }}
+                  />
+                </svg>
+                <div className="absolute inset-0 flex flex-col items-center justify-center">
+                  <p
+                    aria-live="off"
+                    className="font-mono text-5xl font-bold tabular-nums tracking-tight text-ink"
+                  >
+                    {formatMmSs(remainingMs)}
+                  </p>
+                  <p className="mt-1 text-xs font-semibold text-muted">{phaseLabel}</p>
+                </div>
+              </div>
+            );
+          })()}
           <p className="mt-2 text-sm text-muted">
             Completed focus sessions: <strong className="text-ink">{state.completedFocusCount}</strong>
           </p>

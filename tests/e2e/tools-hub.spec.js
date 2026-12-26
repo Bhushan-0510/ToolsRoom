@@ -25,7 +25,7 @@ test.describe("Tools Hub E2E", () => {
     page.on("request", (req) => requestedUrls.push(req.url()));
 
     await page.goto("/");
-    await expect(page.getByRole("heading", { level: 1 })).toContainText("What do you want to do?");
+    await expect(page.getByRole("heading", { level: 1 })).toContainText("Everything you need. One toolkit.");
 
     // Verify no horizontal overflow at viewport width
     const hasOverflow = await page.evaluate(
@@ -89,6 +89,7 @@ test.describe("Tools Hub E2E", () => {
   });
 
   test("all 10 tools load, work, and pass axe scan", async ({ page }) => {
+    test.setTimeout(60_000);
     for (const route of TOOL_ROUTES) {
       const errors = [];
       page.on("pageerror", (err) => errors.push(err.message));

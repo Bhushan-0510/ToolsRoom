@@ -1,8 +1,6 @@
 import { useMemo, useState } from "react";
 import { LazyMotion } from "motion/react";
 import * as m from "motion/react-m";
-
-const loadDomMax = () => import("motion/react").then((r) => r.domMax);
 import { activeTools, taskChips, toolById } from "../registry/index.js";
 import { siteConfig } from "../site.config.js";
 import { PageShell } from "../components/layout/PageShell.jsx";
@@ -13,12 +11,14 @@ import { useFavorites } from "../hooks/useFavorites.js";
 import { useRecentTools } from "../hooks/useRecentTools.js";
 import { useHydrated } from "../hooks/useHydrated.js";
 
+const loadDomMax = () => import("motion/react").then((r) => r.domMax);
+
 export function meta() {
   return [
-    { title: `${siteConfig.brandName} — ${siteConfig.tagline}` },
+    { title: `${siteConfig.brandName} — Everything you need. One toolkit.` },
     { name: "description", content: siteConfig.description },
     { tagName: "link", rel: "canonical", href: `${siteConfig.baseUrl}/` },
-    { property: "og:title", content: `${siteConfig.brandName} — ${siteConfig.tagline}` },
+    { property: "og:title", content: `${siteConfig.brandName} — Everything you need. One toolkit.` },
     { property: "og:description", content: siteConfig.description },
     { property: "og:type", content: "website" },
     { property: "og:url", content: `${siteConfig.baseUrl}/` },
@@ -92,11 +92,16 @@ export default function Home() {
       )}
 
       {/* Task chips + Uneven Living Tool Playground */}
-      <section aria-labelledby="playground-heading" className="mx-auto max-w-[1200px] px-4 py-10 sm:px-6">
+      <section aria-labelledby="playground-heading" className="mx-auto max-w-[1200px] px-4 py-12 sm:px-6">
         <div className="flex flex-wrap items-center justify-between gap-4">
-          <h2 id="playground-heading" className="font-display text-2xl font-extrabold sm:text-3xl">
-            Tool playground
-          </h2>
+          <div>
+            <h2 id="playground-heading" className="font-display text-2xl font-extrabold sm:text-3xl">
+              Interactive workbench
+            </h2>
+            <p className="mt-1 text-sm text-muted">
+              Hover or focus any card to preview how it works.
+            </p>
+          </div>
           <div className="flex flex-wrap gap-2" role="group" aria-label="Filter by task">
             {taskChips.map((chip) => {
               const active = selectedTask === chip.id;
@@ -106,9 +111,9 @@ export default function Home() {
                   type="button"
                   onClick={() => setSelectedTask(chip.id)}
                   aria-pressed={active}
-                  className={`min-h-[44px] rounded-full border-[1.5px] px-4 py-1.5 text-sm font-semibold transition-colors ${
+                  className={`min-h-[44px] rounded-full border px-4 py-1.5 text-sm font-semibold transition-colors ${
                     active
-                      ? "border-ink bg-cobalt text-white"
+                      ? "border-ink bg-[#111115] text-[#C8FF2E]"
                       : "border-line bg-surface text-ink hover:border-ink"
                   }`}
                 >
@@ -126,8 +131,9 @@ export default function Home() {
             className="mt-6 grid gap-4 sm:grid-cols-2 lg:grid-cols-6"
           >
             {playgroundTools.map((tool, index) => {
+              const isFeaturedSize = selectedTask === "all" && (index === 0 || index === 5);
               const spanClass =
-                selectedTask === "all" && (index === 0 || index === 5)
+                isFeaturedSize
                   ? "lg:col-span-3"
                   : selectedTask === "all"
                     ? "lg:col-span-2"
@@ -136,6 +142,7 @@ export default function Home() {
                 <m.div key={tool.id} layout transition={{ duration: 0.25 }} className={spanClass}>
                   <ToolCard
                     tool={tool}
+                    featured={isFeaturedSize}
                     isFavorite={hydrated && isFavorite(tool.id)}
                     onToggleFavorite={toggleFavorite}
                     className="h-full"

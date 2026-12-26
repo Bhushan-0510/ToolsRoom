@@ -1,5 +1,6 @@
 import { useEffect, useRef, useState } from "react";
 import { Link } from "react-router";
+import { ArrowUpRight } from "lucide-react";
 import { categoryById } from "../../registry/index.js";
 import { ToolIcon } from "../../registry/icons.js";
 import { FavoriteButton } from "../common/FavoriteButton.jsx";
@@ -10,6 +11,7 @@ export function ToolCard({
   isFavorite = false,
   onToggleFavorite,
   darkStation = false,
+  featured = false,
   className = "",
 }) {
   const cat = categoryById[tool.category];
@@ -18,7 +20,6 @@ export function ToolCard({
   const [tilt, setTilt] = useState({ rx: 0, ry: 0, tx: 50, ty: 50 });
   const [pressed, setPressed] = useState(false);
 
-  // On touch devices, play demo once when card enters viewport
   useEffect(() => {
     if (typeof window === "undefined") return undefined;
     const isTouch = window.matchMedia?.("(hover: none)").matches;
@@ -45,11 +46,11 @@ export function ToolCard({
     const rect = cardRef.current.getBoundingClientRect();
     const x = (e.clientX - rect.left) / rect.width;
     const y = (e.clientY - rect.top) / rect.height;
-    const ry = (x - 0.5) * 12; // max 6 deg
-    const rx = (0.5 - y) * 12;
+    const ry = (x - 0.5) * 10;
+    const rx = (0.5 - y) * 10;
     setTilt({
-      rx: Math.max(-6, Math.min(6, rx)),
-      ry: Math.max(-6, Math.min(6, ry)),
+      rx: Math.max(-5, Math.min(5, rx)),
+      ry: Math.max(-5, Math.min(5, ry)),
       tx: Math.round(x * 100),
       ty: Math.round(y * 100),
     });
@@ -76,24 +77,38 @@ export function ToolCard({
       onFocusCapture={() => setActive(true)}
       onBlurCapture={resetPointer}
       style={{
-        "--card-fill": cat?.fill || "#FFB800",
+        "--card-fill": cat?.fill || "#C8FF2E",
         "--flood-x": `${tilt.tx}%`,
         "--flood-y": `${tilt.ty}%`,
         transform: transformStyle,
       }}
-      className={`th-card-surface group relative flex flex-col justify-between overflow-hidden rounded-[20px] border-[1.5px] p-5 ${
+      className={`th-card-surface studio-shadow group relative flex flex-col justify-between overflow-hidden rounded-[20px] border p-5 ${
         darkStation
-          ? "border-[#312D66] bg-[#1B1845] text-[#F4F3FF]"
-          : "border-line bg-surface text-ink"
-      } ${className}`}
+          ? "border-[#2C2C3A] bg-[#16161E] text-[#FAF8F3] hover:border-[#8B5CF6]"
+          : "border-line bg-surface text-ink hover:border-ink"
+      } ${featured ? "sm:p-6" : ""} ${className}`}
     >
       <div className="relative z-10 flex items-start justify-between gap-3">
-        <span
-          className="flex h-11 w-11 shrink-0 items-center justify-center rounded-[12px] border-[1.5px] border-ink text-[#14123A]"
-          style={{ backgroundColor: cat?.fill || "#FFB800" }}
-        >
-          <ToolIcon name={tool.icon} className="h-5 w-5" />
-        </span>
+        <div className="flex items-center gap-2.5">
+          <span
+            className="flex h-11 w-11 shrink-0 items-center justify-center rounded-[12px] border border-ink transition-transform duration-200 group-hover:scale-105"
+            style={{
+              backgroundColor: cat?.fill || "#C8FF2E",
+              color: cat?.textOnFill || "#111115",
+            }}
+          >
+            <ToolIcon name={tool.icon} className="h-5 w-5" />
+          </span>
+          <span
+            className={`rounded-full border px-2.5 py-0.5 text-xs font-semibold ${
+              darkStation
+                ? "border-[#2C2C3A] bg-[#1F1F2B] text-[#DDD6FE]"
+                : "border-line bg-surface-2 text-muted"
+            }`}
+          >
+            {cat?.name}
+          </span>
+        </div>
 
         {onToggleFavorite && (
           <div className="relative z-20">
@@ -111,17 +126,28 @@ export function ToolCard({
         viewTransition
         className="relative z-10 mt-4 block focus:outline-none after:absolute after:inset-0 after:rounded-[20px]"
       >
-        <h3 className="font-display text-xl font-extrabold leading-snug tracking-tight group-hover:underline">
-          {tool.action}
-        </h3>
-        <p className={`mt-1 text-xs font-semibold ${darkStation ? "text-[#B6B3DC]" : "text-muted"}`}>
+        <div className="flex items-start justify-between gap-2">
+          <h3
+            className={`font-display font-extrabold leading-snug tracking-tight group-hover:underline ${
+              featured ? "text-2xl" : "text-xl"
+            }`}
+          >
+            {tool.action}
+          </h3>
+          <ArrowUpRight
+            className="mt-1 h-4 w-4 shrink-0 text-muted transition-transform duration-200 group-hover:translate-x-0.5 group-hover:-translate-y-0.5 group-hover:text-ink"
+            aria-hidden="true"
+          />
+        </div>
+        <p className={`mt-1 text-xs font-semibold ${darkStation ? "text-[#A6A3B8]" : "text-muted"}`}>
           {tool.name} · <span className="font-normal">{tool.example}</span>
         </p>
 
         <ToolDemo
           toolId={tool.id}
           active={active}
-          fill={cat?.fill || "#FFB800"}
+          fill={cat?.fill || "#C8FF2E"}
+          textOnFill={cat?.textOnFill || "#111115"}
           darkStation={darkStation}
         />
       </Link>

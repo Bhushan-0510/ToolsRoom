@@ -17,6 +17,7 @@
 
   --color-bg: var(--th-bg);
   --color-surface: var(--th-surface);
+  --color-surface-2: var(--th-surface-2);
   --color-ink: var(--th-ink);
   --color-muted: var(--th-muted);
   --color-line: var(--th-line);
@@ -26,45 +27,50 @@
   --color-warning: var(--th-warning);
   --color-error: var(--th-error);
 
-  --color-cobalt: #2B3BF0;
-  --color-marigold: #FFB800;
-  --color-pink: #FF5C8A;
-  --color-mint: #3DDC97;
-  --color-tangerine: #FF7A2F;
+  --color-charcoal: #111115;
+  --color-lime: #C8FF2E;
+  --color-violet: #8B5CF6;
+  --color-coral: #FF6B4A;
+  --color-mint: #34D399;
+  --color-lavender: #DDD6FE;
 
   --radius-control: 12px;
   --radius-card: 20px;
 }
 
 :root {
-  --th-bg: #EEF0FF;
+  --th-bg: #FAF8F3;
   --th-surface: #FFFFFF;
-  --th-ink: #14123A;
-  --th-muted: #4A476E;
-  --th-line: #CFD4F4;
-  --th-primary: #2B3BF0;
-  --th-highlight: #FFB800;
-  --th-success: #136F43;
+  --th-surface-2: #F2EFE6;
+  --th-ink: #111115;
+  --th-muted: #585666;
+  --th-line: #E2DDD0;
+  --th-primary: #6D4AFF;
+  --th-highlight: #C8FF2E;
+  --th-success: #046C4E;
   --th-warning: #8A5200;
   --th-error: #B91C1C;
 
-  --th-shadow-offset: 4px 4px 0 #14123A;
+  --th-shadow-soft: 0 10px 30px -12px rgba(17, 17, 21, 0.12);
+  --th-shadow-offset: 4px 4px 0 #111115;
   color-scheme: light;
 }
 
 [data-theme="dark"] {
-  --th-bg: #0E0C2B;
-  --th-surface: #1B1845;
-  --th-ink: #F4F3FF;
-  --th-muted: #B6B3DC;
-  --th-line: #312D66;
-  --th-primary: #4E5EFF;
-  --th-highlight: #FFB800;
-  --th-success: #3DDC97;
-  --th-warning: #FFB800;
+  --th-bg: #0D0D12;
+  --th-surface: #16161E;
+  --th-surface-2: #1F1F2B;
+  --th-ink: #FAF8F3;
+  --th-muted: #A6A3B8;
+  --th-line: #2A2A38;
+  --th-primary: #9D85FF;
+  --th-highlight: #C8FF2E;
+  --th-success: #34D399;
+  --th-warning: #FBBF24;
   --th-error: #FF8A80;
 
-  --th-shadow-offset: 4px 4px 0 #050414;
+  --th-shadow-soft: 0 16px 36px -14px rgba(0, 0, 0, 0.55);
+  --th-shadow-offset: 4px 4px 0 #000000;
   color-scheme: dark;
 }
 
@@ -96,6 +102,23 @@ h4,
   box-shadow: var(--th-shadow-offset);
 }
 
+.studio-shadow {
+  box-shadow: var(--th-shadow-soft);
+}
+
+.studio-grid-bg {
+  background-image:
+    linear-gradient(to right, rgba(255, 255, 255, 0.05) 1px, transparent 1px),
+    linear-gradient(to bottom, rgba(255, 255, 255, 0.05) 1px, transparent 1px);
+  background-size: 40px 40px;
+}
+
+.hero-aura {
+  background-image:
+    radial-gradient(circle 520px at 18% 20%, rgba(124, 92, 255, 0.24), transparent 65%),
+    radial-gradient(circle 420px at 84% 75%, rgba(200, 255, 46, 0.14), transparent 65%);
+}
+
 .receipt-tape {
   background-image: radial-gradient(circle at 8px 0, var(--th-bg) 5px, transparent 5.5px);
   background-size: 16px 10px;
@@ -108,7 +131,7 @@ h4,
     transform: translate3d(0, 0, 0);
   }
   50% {
-    transform: translate3d(0, -10px, 0);
+    transform: translate3d(0, -8px, 0);
   }
 }
 
@@ -146,8 +169,7 @@ h4,
 
 .th-card-surface {
   position: relative;
-  transform-style: preserve-3d;
-  transition: transform 160ms cubic-bezier(0.22, 1, 0.36, 1), box-shadow 160ms ease;
+  transition: transform 180ms cubic-bezier(0.22, 1, 0.36, 1), border-color 180ms ease, box-shadow 180ms ease;
 }
 
 .th-card-surface::before {
@@ -157,7 +179,7 @@ h4,
   border-radius: inherit;
   background: radial-gradient(
     circle 260px at var(--flood-x, 50%) var(--flood-y, 50%),
-    var(--card-fill, #FFB800),
+    var(--card-fill, #C8FF2E),
     transparent 72%
   );
   opacity: 0;
@@ -168,7 +190,7 @@ h4,
 
 .th-card-surface:hover::before,
 .th-card-surface:focus-within::before {
-  opacity: 0.22;
+  opacity: 0.16;
 }
 
 @media (prefers-reduced-motion: reduce) {
