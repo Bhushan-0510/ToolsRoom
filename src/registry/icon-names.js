@@ -1,0 +1,16 @@
+export const KNOWN_ICONS = [
+  "Calculator",
+  "ReceiptIndianRupee",
+  "Percent",
+  "CalendarDays",
+  "Type",
+  "FileText",
+  "CaseSensitive",
+  "Terminal",
+  "Braces",
+  "Fingerprint",
+  "Sparkles",
+  "QrCode",
+  "ImageDown",
+  "Timer",
+];

@@ -1,0 +1,10 @@
+node_modules/
+build/
+dist/
+.react-router/
+.vite/
+playwright-report/
+test-results/
+.env
+.env.local
+*.log
