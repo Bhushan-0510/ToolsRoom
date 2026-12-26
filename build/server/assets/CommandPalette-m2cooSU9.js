@@ -1,0 +1,189 @@
+import { useEffect, useMemo, useRef, useState } from "react";
+import { useNavigate } from "react-router";
+import { ArrowRight, Search, X } from "lucide-react";
+import { i as activeTools, l as categoryById, n as getClosestTools, r as searchTools, t as ToolIcon } from "./icons-BcKQjfXI.js";
+import { jsx, jsxs } from "react/jsx-runtime";
+// src/components/search/CommandPalette.jsx
+function HighlightText({ text, query }) {
+	const q = (query || "").trim();
+	if (!q) return text;
+	const tokens = q.split(/\s+/).filter(Boolean).map((t) => t.replace(/[.*+?^${}()|[\]\\]/g, "\\$&"));
+	if (tokens.length === 0) return text;
+	const re = new RegExp(`(${tokens.join("|")})`, "ig");
+	return String(text).split(re).map((part, idx) => idx % 2 === 1 ? /* @__PURE__ */ jsx("mark", {
+		className: "rounded bg-[#F3CF4D] px-0.5 text-[#191A1C]",
+		children: part
+	}, idx) : part);
+}
+function CommandPalette({ open, onClose }) {
+	const [query, setQuery] = useState("");
+	const [activeIndex, setActiveIndex] = useState(0);
+	const inputRef = useRef(null);
+	const previousFocusRef = useRef(null);
+	const dialogRef = useRef(null);
+	const navigate = useNavigate();
+	const matches = useMemo(() => searchTools(activeTools, query), [query]);
+	const isFallback = query.trim().length > 0 && matches.length === 0;
+	const displayList = useMemo(() => isFallback ? getClosestTools(activeTools, 4) : matches, [isFallback, matches]);
+	useEffect(() => {
+		if (open) {
+			previousFocusRef.current = document.activeElement;
+			const timer = setTimeout(() => {
+				inputRef.current?.focus();
+			}, 20);
+			return () => clearTimeout(timer);
+		} else if (previousFocusRef.current && typeof previousFocusRef.current.focus === "function") {
+			previousFocusRef.current.focus();
+			previousFocusRef.current = null;
+		}
+	}, [open]);
+	if (!open) return null;
+	const safeIndex = displayList.length > 0 ? Math.min(activeIndex, displayList.length - 1) : -1;
+	const handleSelect = (tool) => {
+		setQuery("");
+		setActiveIndex(0);
+		onClose();
+		navigate(tool.route);
+	};
+	const handleKeyDown = (e) => {
+		if (e.key === "Escape") {
+			e.preventDefault();
+			onClose();
+			return;
+		}
+		if (e.key === "ArrowDown") {
+			e.preventDefault();
+			if (displayList.length > 0) setActiveIndex((prev) => (prev + 1) % displayList.length);
+			return;
+		}
+		if (e.key === "ArrowUp") {
+			e.preventDefault();
+			if (displayList.length > 0) setActiveIndex((prev) => (prev - 1 + displayList.length) % displayList.length);
+			return;
+		}
+		if (e.key === "Enter" && safeIndex >= 0 && displayList[safeIndex]) {
+			e.preventDefault();
+			handleSelect(displayList[safeIndex]);
+			return;
+		}
+		if (e.key === "Tab" && dialogRef.current) {
+			const focusables = dialogRef.current.querySelectorAll("button, [href], input, select, textarea, [tabindex]:not([tabindex=\"-1\"])");
+			if (focusables.length === 0) return;
+			const first = focusables[0];
+			const last = focusables[focusables.length - 1];
+			if (e.shiftKey && document.activeElement === first) {
+				e.preventDefault();
+				last.focus();
+			} else if (!e.shiftKey && document.activeElement === last) {
+				e.preventDefault();
+				first.focus();
+			}
+		}
+	};
+	return /* @__PURE__ */ jsx("div", {
+		className: "fixed inset-0 z-50 flex items-start justify-center bg-[#191A1C]/55 px-4 pt-16 sm:pt-24",
+		onClick: onClose,
+		children: /* @__PURE__ */ jsxs("div", {
+			ref: dialogRef,
+			role: "dialog",
+			"aria-modal": "true",
+			"aria-label": "Search tools",
+			onClick: (e) => e.stopPropagation(),
+			onKeyDown: handleKeyDown,
+			className: "studio-shadow w-full max-w-xl overflow-hidden rounded-[14px] border border-ink bg-surface",
+			children: [/* @__PURE__ */ jsxs("div", {
+				className: "flex items-center gap-3 border-b border-line px-4 py-3",
+				children: [
+					/* @__PURE__ */ jsx(Search, {
+						className: "h-4 w-4 shrink-0 text-muted",
+						"aria-hidden": "true"
+					}),
+					/* @__PURE__ */ jsx("input", {
+						ref: inputRef,
+						type: "search",
+						value: query,
+						onChange: (e) => {
+							setQuery(e.target.value);
+							setActiveIndex(0);
+						},
+						placeholder: "Search tools (e.g. gst, json, qr, timer)…",
+						"aria-label": "Search tools",
+						className: "w-full bg-transparent text-sm text-ink placeholder:text-muted focus:outline-none"
+					}),
+					/* @__PURE__ */ jsx("button", {
+						type: "button",
+						onClick: onClose,
+						"aria-label": "Close search",
+						className: "inline-flex min-h-[36px] min-w-[36px] items-center justify-center rounded-[8px] text-muted hover:text-ink",
+						children: /* @__PURE__ */ jsx(X, {
+							className: "h-4 w-4",
+							"aria-hidden": "true"
+						})
+					})
+				]
+			}), /* @__PURE__ */ jsxs("div", {
+				className: "max-h-[60vh] overflow-y-auto p-2",
+				children: [isFallback && /* @__PURE__ */ jsxs("div", {
+					className: "px-3 py-2 text-xs font-medium text-muted",
+					children: [
+						"No exact match for “",
+						query,
+						"” — closest tools:"
+					]
+				}), /* @__PURE__ */ jsx("ul", {
+					role: "listbox",
+					"aria-label": "Matching tools",
+					className: "space-y-1",
+					children: displayList.map((tool, index) => {
+						const cat = categoryById[tool.category];
+						const isSelected = index === safeIndex;
+						return /* @__PURE__ */ jsx("li", {
+							role: "option",
+							"aria-selected": isSelected,
+							children: /* @__PURE__ */ jsxs("button", {
+								type: "button",
+								onClick: () => handleSelect(tool),
+								onMouseEnter: () => setActiveIndex(index),
+								className: `flex w-full items-center gap-3 rounded-[10px] px-3 py-2.5 text-left transition-colors ${isSelected ? "bg-[#F3CF4D] text-[#191A1C]" : "hover:bg-surface-muted"}`,
+								children: [
+									/* @__PURE__ */ jsx("span", {
+										className: "flex h-9 w-9 shrink-0 items-center justify-center rounded-[8px] border border-ink/20",
+										style: {
+											backgroundColor: cat?.fill || "#F3CF4D",
+											color: cat?.textOnFill || "#191A1C"
+										},
+										children: /* @__PURE__ */ jsx(ToolIcon, {
+											name: tool.icon,
+											className: "h-4 w-4"
+										})
+									}),
+									/* @__PURE__ */ jsxs("span", {
+										className: "min-w-0 flex-1",
+										children: [/* @__PURE__ */ jsx("span", {
+											className: "block truncate font-display text-sm font-bold",
+											children: /* @__PURE__ */ jsx(HighlightText, {
+												text: tool.name,
+												query
+											})
+										}), /* @__PURE__ */ jsx("span", {
+											className: `block truncate text-xs ${isSelected ? "text-[#191A1C]/80" : "text-muted"}`,
+											children: /* @__PURE__ */ jsx(HighlightText, {
+												text: tool.description,
+												query
+											})
+										})]
+									}),
+									/* @__PURE__ */ jsx(ArrowRight, {
+										className: "h-4 w-4 shrink-0",
+										"aria-hidden": "true"
+									})
+								]
+							})
+						}, tool.id);
+					})
+				})]
+			})]
+		})
+	});
+}
+export { CommandPalette };

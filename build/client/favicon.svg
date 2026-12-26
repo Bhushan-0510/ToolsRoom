@@ -1,0 +1,36 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 100 100" fill="none">
+  <!-- Rounded lowercase 't' -->
+  <path
+    d="M27 17v44c0 10 6 16 16 16h2"
+    stroke="#0D362F"
+    stroke-width="11"
+    stroke-linecap="round"
+  />
+  <path
+    d="M15 39h24"
+    stroke="#0D362F"
+    stroke-width="11"
+    stroke-linecap="round"
+  />
+  <!-- Vertical stem of 'R' -->
+  <path
+    d="M55 17v60"
+    stroke="#0D362F"
+    stroke-width="11"
+    stroke-linecap="round"
+  />
+  <!-- Coral bowl + leg of 'R' -->
+  <path
+    d="M55 17h15c10 0 17 6.5 17 16s-7 16-17 16H55"
+    stroke="#FF613E"
+    stroke-width="11"
+    stroke-linecap="round"
+    stroke-linejoin="round"
+  />
+  <path
+    d="M68 49l18 28"
+    stroke="#FF613E"
+    stroke-width="11"
+    stroke-linecap="round"
+  />
+</svg>
