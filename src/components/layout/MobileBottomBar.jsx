@@ -15,7 +15,7 @@ export function MobileBottomBar({ onOpenSearch, favoriteCount = 0 }) {
         <Link
           to="/"
           className={`flex min-h-[44px] flex-1 flex-col items-center justify-center rounded-[10px] px-3 py-1 text-xs font-medium no-underline ${
-            isHome ? "bg-[#191A1C] text-[#F4F0E7]" : "text-muted hover:text-ink"
+            isHome ? "bg-primary text-surface dark:text-[#0A0E0D]" : "text-muted hover:text-ink"
           }`}
         >
           <Home className="h-4 w-4" aria-hidden="true" />
@@ -34,7 +34,7 @@ export function MobileBottomBar({ onOpenSearch, favoriteCount = 0 }) {
         <Link
           to="/tools?favorites=1"
           className={`flex min-h-[44px] flex-1 flex-col items-center justify-center rounded-[10px] px-3 py-1 text-xs font-medium no-underline ${
-            isFavorites ? "bg-[#191A1C] text-[#F4F0E7]" : "text-muted hover:text-ink"
+            isFavorites ? "bg-primary text-surface dark:text-[#0A0E0D]" : "text-muted hover:text-ink"
           }`}
         >
           <Bookmark className="h-4 w-4" aria-hidden="true" />

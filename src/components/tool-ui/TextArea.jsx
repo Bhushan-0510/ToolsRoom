@@ -27,7 +27,7 @@ export function TextArea({
       aria-describedby={describedBy || undefined}
       className={`w-full rounded-[12px] border-[1.5px] bg-bg px-3.5 py-2.5 text-ink placeholder:text-muted ${
         mono ? "font-mono text-sm" : "font-sans text-base"
-      } ${error ? "border-error" : "border-line focus:border-primary"} ${className}`}
+      } ${error ? "border-error" : "border-line-strong focus:border-primary"} ${className}`}
       {...rest}
     />
   );

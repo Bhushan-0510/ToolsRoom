@@ -1,6 +1,7 @@
 import { createElement, Suspense, useEffect } from "react";
 import { Link, useParams } from "react-router";
 import { ShieldCheck } from "lucide-react";
+import { m } from "motion/react";
 import { categoryById, getRelatedTools, toolById } from "../registry/index.js";
 import { getToolComponent } from "../registry/loaders.js";
 import { ToolIcon } from "../registry/icons.js";
@@ -35,6 +36,27 @@ export function meta({ params }) {
     { property: "og:image", content: `${siteConfig.baseUrl}${siteConfig.ogImage}` },
     { name: "twitter:card", content: "summary_large_image" },
   ];
+}
+
+function ToolWorkspaceSkeleton() {
+  return (
+    <div
+      role="status"
+      aria-busy="true"
+      className="space-y-4 rounded-[14px] border border-line bg-surface p-5 sm:p-6"
+    >
+      <span className="sr-only">Loading tool workspace</span>
+      <div className="flex items-center justify-between gap-4">
+        <div className="th-skeleton-bone h-5 w-40 rounded-[6px] bg-surface-muted" />
+        <div className="th-skeleton-bone h-8 w-24 rounded-[8px] bg-surface-muted" />
+      </div>
+      <div className="grid gap-4 sm:grid-cols-2">
+        <div className="th-skeleton-bone h-28 rounded-[10px] bg-surface-muted" />
+        <div className="th-skeleton-bone h-28 rounded-[10px] bg-surface-muted" />
+      </div>
+      <div className="th-skeleton-bone h-16 rounded-[10px] bg-surface-muted" />
+    </div>
+  );
 }
 
 export default function ToolRoute() {
@@ -134,65 +156,74 @@ export default function ToolRoute() {
           </nav>
         </div>
 
-        <div className="mt-5 flex flex-wrap items-start justify-between gap-4 border-b border-line pb-5">
-          <div className="flex items-start gap-3.5">
-            <span
-              className="mt-0.5 flex h-11 w-11 shrink-0 items-center justify-center rounded-[10px] border border-ink"
-              style={{
-                backgroundColor: cat?.fill || "#F3CF4D",
-                color: cat?.textOnFill || "#191A1C",
-              }}
-            >
-              <ToolIcon name={tool.icon} className="h-5 w-5" />
-            </span>
-            <div>
-              <h1 className="font-display text-2xl font-bold tracking-tight text-ink sm:text-3xl">
-                {tool.name}
-              </h1>
-              <p className="mt-1 max-w-2xl text-sm text-muted sm:text-base">
-                {tool.description}
-              </p>
+        {/* Studio Workbench Header Band */}
+        <div className="studio-shadow relative mt-5 overflow-hidden rounded-[18px] border border-line-strong bg-surface p-5 sm:p-6">
+          <div className="flex flex-wrap items-start justify-between gap-4">
+            <div className="flex items-start gap-3.5">
+              <span
+                className="mt-0.5 flex h-12 w-12 shrink-0 items-center justify-center rounded-[11px] border border-ink/15"
+                style={{
+                  backgroundColor: cat?.fill || "#DFB33E",
+                  color: cat?.textOnFill || "#121514",
+                }}
+              >
+                <ToolIcon name={tool.icon} className="h-5 w-5" />
+              </span>
+              <div>
+                <div className="flex flex-wrap items-center gap-2">
+                  <span className="font-mono text-xs font-semibold uppercase tracking-wide text-muted">
+                    {cat?.number} · {cat?.name}
+                  </span>
+                  <span className="rounded-full border border-line bg-surface-muted px-2 py-0.5 font-mono text-[11px] font-medium text-ink">
+                    Local browser tool
+                  </span>
+                </div>
+                <h1 className="mt-1 font-display text-2xl font-bold tracking-tight text-ink sm:text-3xl">
+                  {tool.name}
+                </h1>
+                <p className="mt-1 max-w-2xl text-sm text-muted sm:text-base">
+                  {tool.description}
+                </p>
+              </div>
             </div>
-          </div>
 
-          <FavoriteButton
-            active={hydrated && isFavorite(tool.id)}
-            onToggle={() => toggleFavorite(tool.id)}
-            toolName={tool.name}
-          />
+            <FavoriteButton
+              active={hydrated && isFavorite(tool.id)}
+              onToggle={() => toggleFavorite(tool.id)}
+              toolName={tool.name}
+            />
+          </div>
         </div>
 
         <div className="mt-6 grid gap-8 lg:grid-cols-12">
-          {/* Primary Tool Workspace */}
+          {/* Primary Tool Workspace with Skeleton Handoff */}
           <div className="lg:col-span-8">
             <ToolErrorBoundary key={tool.id}>
               {hydrated && ToolComponent ? (
-                <Suspense
-                  fallback={
-                    <div
-                      aria-busy="true"
-                      className="h-64 animate-pulse rounded-[12px] border border-line bg-surface"
-                    />
-                  }
-                >
-                  {createElement(ToolComponent)}
+                <Suspense fallback={<ToolWorkspaceSkeleton />}>
+                  <m.div
+                    key={tool.id}
+                    initial={{ opacity: 0, y: 6 }}
+                    animate={{ opacity: 1, y: 0 }}
+                    transition={{ duration: 0.22, ease: [0.23, 1, 0.32, 1] }}
+                  >
+                    {createElement(ToolComponent)}
+                  </m.div>
                 </Suspense>
               ) : (
-                <div className="h-64 rounded-[12px] border border-line bg-surface p-6 text-sm text-muted">
-                  Preparing workspace…
-                </div>
+                <ToolWorkspaceSkeleton />
               )}
             </ToolErrorBoundary>
           </div>
 
-          {/* Info Column */}
-          <aside className="space-y-5 lg:col-span-4">
-            <div className="studio-shadow rounded-[12px] border border-ink bg-[#A9D2BD] p-4 text-[#191A1C]">
-              <div className="flex items-center gap-2 font-display text-sm font-bold">
+          {/* Sticky Inspector Column */}
+          <aside className="space-y-5 lg:col-span-4 lg:sticky lg:top-20 lg:self-start">
+            <div className="studio-shadow rounded-[14px] border border-primary/25 bg-accent-soft p-4 text-ink">
+              <div className="flex items-center gap-2 font-display text-sm font-bold text-primary">
                 <ShieldCheck className="h-4 w-4" aria-hidden="true" />
                 <span>Your input stays in this browser</span>
               </div>
-              <p className="mt-1.5 text-xs leading-relaxed text-[#191A1C]/85">
+              <p className="mt-1.5 text-xs leading-relaxed text-muted">
                 All calculations and file processing run locally on your device. Nothing is uploaded or stored on a server.
               </p>
             </div>

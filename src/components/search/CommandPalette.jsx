@@ -14,7 +14,7 @@ function HighlightText({ text, query }) {
   const parts = String(text).split(re);
   return parts.map((part, idx) =>
     idx % 2 === 1 ? (
-      <mark key={idx} className="rounded bg-[#F3CF4D] px-0.5 text-[#191A1C]">
+      <mark key={idx} className="rounded bg-butter px-0.5 text-[#121514]">
         {part}
       </mark>
     ) : (
@@ -41,10 +41,7 @@ export function CommandPalette({ open, onClose }) {
   useEffect(() => {
     if (open) {
       previousFocusRef.current = document.activeElement;
-      const timer = setTimeout(() => {
-        inputRef.current?.focus();
-      }, 20);
-      return () => clearTimeout(timer);
+      inputRef.current?.focus();
     } else if (previousFocusRef.current && typeof previousFocusRef.current.focus === "function") {
       previousFocusRef.current.focus();
       previousFocusRef.current = null;
@@ -106,7 +103,7 @@ export function CommandPalette({ open, onClose }) {
 
   return (
     <div
-      className="fixed inset-0 z-50 flex items-start justify-center bg-[#191A1C]/55 px-4 pt-16 sm:pt-24"
+      className="fixed inset-0 z-50 flex items-start justify-center bg-[#0A0E0D]/60 px-4 pt-16 backdrop-blur-xs sm:pt-24"
       onClick={onClose}
     >
       <div
@@ -116,12 +113,13 @@ export function CommandPalette({ open, onClose }) {
         aria-label="Search tools"
         onClick={(e) => e.stopPropagation()}
         onKeyDown={handleKeyDown}
-        className="studio-shadow w-full max-w-xl overflow-hidden rounded-[14px] border border-ink bg-surface"
+        className="studio-shadow w-full max-w-xl overflow-hidden rounded-[16px] border border-line-strong bg-surface"
       >
         <div className="flex items-center gap-3 border-b border-line px-4 py-3">
           <Search className="h-4 w-4 shrink-0 text-muted" aria-hidden="true" />
           <input
             ref={inputRef}
+            autoFocus
             type="search"
             value={query}
             onChange={(e) => {
@@ -158,15 +156,14 @@ export function CommandPalette({ open, onClose }) {
                     type="button"
                     onClick={() => handleSelect(tool)}
                     onMouseEnter={() => setActiveIndex(index)}
-                    className={`flex w-full items-center gap-3 rounded-[10px] px-3 py-2.5 text-left transition-colors ${
-                      isSelected ? "bg-[#F3CF4D] text-[#191A1C]" : "hover:bg-surface-muted"
-                    }`}
+                    className={`flex w-full items-center gap-3 rounded-[10px] px-3 py-2.5 text-left transition-colors ${isSelected ? "bg-accent-soft text-ink" : "hover:bg-surface-muted"
+                      }`}
                   >
                     <span
-                      className="flex h-9 w-9 shrink-0 items-center justify-center rounded-[8px] border border-ink/20"
+                      className="flex h-9 w-9 shrink-0 items-center justify-center rounded-[8px] border border-ink/15"
                       style={{
-                        backgroundColor: cat?.fill || "#F3CF4D",
-                        color: cat?.textOnFill || "#191A1C",
+                        backgroundColor: cat?.fill || "#DFB33E",
+                        color: cat?.textOnFill || "#121514",
                       }}
                     >
                       <ToolIcon name={tool.icon} className="h-4 w-4" />
@@ -176,9 +173,8 @@ export function CommandPalette({ open, onClose }) {
                         <HighlightText text={tool.name} query={query} />
                       </span>
                       <span
-                        className={`block truncate text-xs ${
-                          isSelected ? "text-[#191A1C]/80" : "text-muted"
-                        }`}
+                        className={`block truncate text-xs ${isSelected ? "text-ink/80" : "text-muted"
+                          }`}
                       >
                         <HighlightText text={tool.description} query={query} />
                       </span>

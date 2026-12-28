@@ -1,9 +1,9 @@
+import { domMax, LazyMotion, MotionConfig } from "motion/react";
 import {
   isRouteErrorResponse,
   Link,
   Links,
   Meta,
-  Outlet,
   Scripts,
   ScrollRestoration,
 } from "react-router";
@@ -11,8 +11,9 @@ import "./styles/app.css";
 import { siteConfig } from "./site.config.js";
 import { NavigationHistoryProvider } from "./hooks/useNavigationHistory.js";
 import { SmartPayloadProvider } from "./hooks/useSmartPayload.js";
+import { AppChrome } from "./components/layout/PageShell.jsx";
 
-const THEME_INIT_SCRIPT = `(function(){try{var t=localStorage.getItem('th:v1:theme');if(t==='dark'||t==='light'){document.documentElement.setAttribute('data-theme',t);}else if(window.matchMedia&&window.matchMedia('(prefers-color-scheme: dark)').matches){document.documentElement.setAttribute('data-theme','dark');}}catch(e){}})();`;
+const THEME_INIT_SCRIPT = `(function(){try{var t=localStorage.getItem('th:v1:theme');if(t==='dark'||t==='light'){document.documentElement.setAttribute('data-theme',t);}else if(window.matchMedia&&window.matchMedia('(prefers-color-scheme: dark)').matches){document.documentElement.setAttribute('data-theme','dark');}}catch(e){}if(!window.__thPreSearchBound){window.__thPreSearchBound=true;window.__thPreSearchHandler=function(e){if(((e.ctrlKey||e.metaKey)&&e.key&&e.key.toLowerCase()==='k')||(e.key==='/'&&!e.ctrlKey&&!e.metaKey&&!e.altKey&&!/^(INPUT|TEXTAREA|SELECT)$/i.test((document.activeElement&&document.activeElement.tagName)||''))){e.preventDefault();window.__thPendingSearch=true;}};window.addEventListener('keydown',window.__thPreSearchHandler,true);}})();`;
 
 export function Layout({ children }) {
   return (
@@ -48,11 +49,15 @@ export function Layout({ children }) {
 
 export default function Root() {
   return (
-    <NavigationHistoryProvider>
-      <SmartPayloadProvider>
-        <Outlet />
-      </SmartPayloadProvider>
-    </NavigationHistoryProvider>
+    <LazyMotion features={domMax}>
+      <MotionConfig reducedMotion="user">
+        <NavigationHistoryProvider>
+          <SmartPayloadProvider>
+            <AppChrome />
+          </SmartPayloadProvider>
+        </NavigationHistoryProvider>
+      </MotionConfig>
+    </LazyMotion>
   );
 }
 

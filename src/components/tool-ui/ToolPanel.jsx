@@ -1,7 +1,7 @@
 export function ToolPanel({ title, actions, children, className = "" }) {
   return (
     <section
-      className={`studio-shadow rounded-[14px] border border-ink/80 bg-surface p-5 sm:p-6 ${className}`}
+      className={`studio-shadow rounded-[16px] border border-line-strong bg-surface p-5 sm:p-6 ${className}`}
     >
       {(title || actions) && (
         <div className="mb-4 flex flex-wrap items-center justify-between gap-3">

@@ -1,4 +1,5 @@
 import { Link } from "react-router";
+import { ArrowUpRight } from "lucide-react";
 import { siteConfig } from "../site.config.js";
 import { PageShell } from "../components/layout/PageShell.jsx";
 import { BackButton } from "../components/layout/BackButton.jsx";
@@ -25,9 +26,24 @@ export default function AboutRoute() {
           <p className="text-base leading-relaxed text-muted">
             Each tool is isolated in its own module and loaded only when you open it, keeping the homepage fast and lightweight.
           </p>
+          <p className="border-t border-line pt-4 text-sm text-muted">
+            Independently crafted by{" "}
+            <a
+              href={siteConfig.creatorUrl}
+              target="_blank"
+              rel="noopener noreferrer"
+              aria-label={`${siteConfig.creatorName} portfolio (opens in new tab)`}
+              className="th-creator-link font-editorial text-base italic text-primary"
+            >
+              <span aria-hidden="true" className="th-creator-link-pill bg-accent-soft" />
+              <span className="th-creator-link-text relative">{siteConfig.creatorName}</span>
+              <ArrowUpRight className="th-creator-link-arrow relative" strokeWidth={2} aria-hidden="true" />
+            </a>{" "}
+            with a focus on speed, accessibility, and local-first privacy.
+          </p>
           <Link
             to="/tools"
-            className="inline-flex min-h-[44px] items-center rounded-[10px] bg-ink px-5 py-2 text-sm font-medium text-surface no-underline hover:opacity-90"
+            className="th-btn inline-flex min-h-[44px] items-center rounded-[10px] bg-primary px-5 py-2 text-sm font-semibold text-[#FBFAF6] no-underline hover:opacity-90 dark:text-[#0A0E0D]"
           >
             Browse all tools
           </Link>

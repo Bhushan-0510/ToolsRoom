@@ -1,5 +1,6 @@
 import { useCallback, useEffect, useId, useRef, useState } from "react";
 import { Bell, Pause, Play, RotateCcw, SkipForward } from "lucide-react";
+import { AnimatePresence, m } from "motion/react";
 import {
   Field,
   NumberInput,
@@ -259,7 +260,7 @@ export default function PomodoroTimer() {
                     cy="104"
                     r={radius}
                     fill="none"
-                    stroke={state.phase === "focus" ? "#F05B3F" : "#365DCE"}
+                    stroke={state.phase === "focus" ? "#D9623B" : "#0E6251"}
                     strokeWidth="10"
                     strokeDasharray={circumference}
                     strokeDashoffset={dashOffset}
@@ -284,32 +285,55 @@ export default function PomodoroTimer() {
           </p>
 
           <div className="mt-6 flex flex-wrap items-center justify-center gap-3">
-            {state.running ? (
-              <button
-                type="button"
-                onClick={handlePause}
-                className="inline-flex min-h-[44px] items-center gap-2 rounded-[10px] border border-primary/40 bg-accent-soft px-6 py-2.5 font-medium text-primary"
-              >
-                <Pause className="h-4 w-4" aria-hidden="true" />
-                Pause
-              </button>
-            ) : (
-              <button
-                type="button"
-                onClick={handleStartOrResume}
-                className="inline-flex min-h-[44px] items-center gap-2 rounded-[12px] border-[1.5px] border-ink bg-primary px-6 py-2.5 font-semibold text-white"
-              >
-                <Play className="h-4 w-4" aria-hidden="true" />
-                {remainingMs < getPhaseDurationMs(state.phase, state.settings) ? "Resume" : "Start"}
-              </button>
-            )}
+            <button
+              type="button"
+              onClick={state.running ? handlePause : handleStartOrResume}
+              className={`th-btn inline-flex min-h-[44px] items-center gap-2 rounded-[10px] border px-6 py-2.5 font-medium ${
+                state.running
+                  ? "border-primary/40 bg-accent-soft text-primary"
+                  : "border-primary bg-primary text-[#FAF8F4] dark:text-[#0A0E0D]"
+              }`}
+            >
+              <AnimatePresence mode="wait" initial={false}>
+                {state.running ? (
+                  <m.span
+                    key="pause"
+                    initial={{ opacity: 0, scale: 0.75, rotate: -15 }}
+                    animate={{ opacity: 1, scale: 1, rotate: 0 }}
+                    exit={{ opacity: 0, scale: 0.75, rotate: 15 }}
+                    transition={{ duration: 0.15, ease: [0.23, 1, 0.32, 1] }}
+                    className="inline-flex"
+                  >
+                    <Pause className="h-4 w-4" strokeWidth={1.75} aria-hidden="true" />
+                  </m.span>
+                ) : (
+                  <m.span
+                    key="play"
+                    initial={{ opacity: 0, scale: 0.75, rotate: 15 }}
+                    animate={{ opacity: 1, scale: 1, rotate: 0 }}
+                    exit={{ opacity: 0, scale: 0.75, rotate: -15 }}
+                    transition={{ duration: 0.15, ease: [0.23, 1, 0.32, 1] }}
+                    className="inline-flex"
+                  >
+                    <Play className="h-4 w-4" strokeWidth={1.75} aria-hidden="true" />
+                  </m.span>
+                )}
+              </AnimatePresence>
+              <span>
+                {state.running
+                  ? "Pause"
+                  : remainingMs < getPhaseDurationMs(state.phase, state.settings)
+                    ? "Resume"
+                    : "Start"}
+              </span>
+            </button>
 
             <button
               type="button"
               onClick={() => advancePhase(false)}
-              className="inline-flex min-h-[44px] items-center gap-2 rounded-[12px] border-[1.5px] border-line bg-bg px-4 py-2.5 font-semibold text-ink hover:border-ink"
+              className="th-btn inline-flex min-h-[44px] items-center gap-2 rounded-[10px] border border-line bg-bg px-4 py-2.5 font-medium text-ink hover:border-line-strong"
             >
-              <SkipForward className="h-4 w-4" aria-hidden="true" />
+              <SkipForward className="h-4 w-4" strokeWidth={1.5} aria-hidden="true" />
               Skip
             </button>
 

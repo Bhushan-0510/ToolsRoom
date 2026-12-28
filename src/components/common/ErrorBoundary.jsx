@@ -43,7 +43,7 @@ export class ToolErrorBoundary extends Component {
             <button
               type="button"
               onClick={this.handleReload}
-              className="inline-flex min-h-[44px] items-center rounded-[12px] border-[1.5px] border-ink bg-primary px-5 py-2 font-semibold text-white"
+              className="th-btn inline-flex min-h-[44px] items-center rounded-[12px] border border-primary/30 bg-primary px-5 py-2 font-semibold text-[#FAF8F4] dark:text-[#0A0E0D]"
             >
               Reload
             </button>
