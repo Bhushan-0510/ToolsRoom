@@ -1,4 +1,5 @@
 @import "tailwindcss";
+@custom-variant dark (&:where([data-theme="dark"], [data-theme="dark"] *));
 @import "@fontsource/space-grotesk/500.css";
 @import "@fontsource/space-grotesk/700.css";
 @import "@fontsource/dm-sans/400.css";
@@ -9,9 +10,27 @@
 @import "@fontsource/jetbrains-mono/500.css";
 @import "@fontsource/jetbrains-mono/600.css";
 
+@font-face {
+  font-family: "Space Grotesk Fallback";
+  src: local("Arial"), local("Segoe UI"), local("Helvetica Neue");
+  size-adjust: 103%;
+  ascent-override: 96%;
+  descent-override: 24%;
+  line-gap-override: 0%;
+}
+
+@font-face {
+  font-family: "DM Sans Fallback";
+  src: local("Segoe UI"), local("Arial"), local("Helvetica Neue");
+  size-adjust: 99%;
+  ascent-override: 95%;
+  descent-override: 24%;
+  line-gap-override: 0%;
+}
+
 @theme {
-  --font-display: "Space Grotesk", ui-sans-serif, system-ui, sans-serif;
-  --font-sans: "DM Sans", ui-sans-serif, system-ui, sans-serif;
+  --font-display: "Space Grotesk", "Space Grotesk Fallback", ui-sans-serif, system-ui, sans-serif;
+  --font-sans: "DM Sans", "DM Sans Fallback", ui-sans-serif, system-ui, sans-serif;
   --font-serif-italic: "Instrument Serif", Georgia, serif;
   --font-mono: "JetBrains Mono", ui-monospace, SFMono-Regular, monospace;
 
@@ -20,52 +39,75 @@
   --color-surface-muted: var(--th-paper-muted);
   --color-ink: var(--th-ink);
   --color-muted: var(--th-muted);
+  --color-subtle: var(--th-subtle);
   --color-line: var(--th-line);
-  --color-primary: var(--th-cobalt);
+  --color-line-strong: var(--th-line-strong);
+  --color-primary: var(--th-spruce);
   --color-accent-soft: var(--th-accent-soft);
-  --color-coral: #F05B3F;
-  --color-cobalt: #365DCE;
-  --color-butter: #F3CF4D;
-  --color-mint: #A9D2BD;
+  --color-copper: var(--th-copper);
+  --color-coral: #D9623B;
+  --color-cobalt: #0E6251;
+  --color-butter: #DFB33E;
+  --color-mint: #7DB89E;
   --color-success: var(--th-success);
   --color-warning: var(--th-warning);
   --color-error: var(--th-error);
 }
 
 :root {
-  --th-ink: #191A1C;
-  --th-paper: #F4F0E7;
-  --th-paper-muted: #EAE4D7;
-  --th-white: #FFFFFF;
-  --th-muted: #56544E;
-  --th-line: #D6D0C2;
-  --th-cobalt: #365DCE;
-  --th-accent-soft: #E5EBF9;
-  --th-success: #1E6B48;
+  --th-ink: #252722;
+  --th-paper: #F6F4EE;
+  --th-paper-muted: #EFECE4;
+  --th-white: #FBFAF6;
+  --th-muted: #62665E;
+  --th-subtle: #666A62;
+  --th-line: #E3DED3;
+  --th-line-strong: #CCC5B6;
+  --th-spruce: #0E6251;
+  --th-accent-soft: #E6F0EC;
+  --th-copper: #C85A32;
+  --th-success: #157A3D;
   --th-warning: #8A5A00;
   --th-error: #B92B1D;
 
-  --th-shadow-card: 3px 3px 0 #191A1C;
-  --th-shadow-hover: 5px 5px 0 #191A1C;
+  --th-shadow-card:
+    0 1px 2px rgba(37, 39, 34, 0.04),
+    0 10px 26px -10px rgba(37, 39, 34, 0.08);
+  --th-shadow-hover:
+    0 4px 12px rgba(37, 39, 34, 0.07),
+    0 20px 42px -12px rgba(37, 39, 34, 0.14);
+  --ease-out: cubic-bezier(0.22, 1, 0.36, 1);
+  --ease-in-out: cubic-bezier(0.77, 0, 0.175, 1);
   color-scheme: light;
 }
 
 [data-theme="dark"] {
-  --th-ink: #F4F0E7;
-  --th-paper: #141518;
-  --th-paper-muted: #1E2025;
-  --th-white: #1A1C20;
-  --th-muted: #A7A39A;
-  --th-line: #2F323A;
-  --th-cobalt: #6A8BFF;
-  --th-accent-soft: #22283A;
+  --th-ink: #F1EFEA;
+  --th-paper: #0A0E0D;
+  --th-paper-muted: #141B19;
+  --th-white: #101614;
+  --th-muted: #A3AAA6;
+  --th-subtle: #8F9792;
+  --th-line: rgba(241, 239, 234, 0.10);
+  --th-line-strong: rgba(241, 239, 234, 0.24);
+  --th-spruce: #3ED6A4;
+  --th-accent-soft: #142B24;
+  --th-copper: #E87A52;
   --th-success: #6BC497;
-  --th-warning: #F3CF4D;
+  --th-warning: #DFB33E;
   --th-error: #FF8A7A;
 
-  --th-shadow-card: 3px 3px 0 #000000;
-  --th-shadow-hover: 5px 5px 0 #000000;
+  --th-shadow-card:
+    inset 0 1px 0 rgba(255, 255, 255, 0.06),
+    0 14px 32px -12px rgba(0, 0, 0, 0.65);
+  --th-shadow-hover:
+    inset 0 1px 0 rgba(255, 255, 255, 0.12),
+    0 24px 50px -12px rgba(0, 0, 0, 0.80);
   color-scheme: dark;
+}
+
+html {
+  scrollbar-gutter: stable;
 }
 
 html,
@@ -92,13 +134,203 @@ h4,
   font-style: italic;
 }
 
+.font-mono {
+  font-variant-numeric: tabular-nums;
+}
+
 :focus-visible {
-  outline: 3px solid var(--th-cobalt);
+  outline: 2.5px solid var(--th-spruce);
   outline-offset: 2px;
+}
+
+/* Compositor-only initial hero entrance (runs smoothly from FCP without waiting on JS hydration,
+   and uses animation-fill-mode: backwards so GSAP ScrollTrigger retains transform control afterward) */
+@keyframes th-hero-enter {
+  from {
+    opacity: 0;
+    transform: translate3d(0, 18px, 0);
+  }
+
+  to {
+    opacity: 1;
+    transform: translate3d(0, 0, 0);
+  }
+}
+
+.th-hero-stagger {
+  animation: th-hero-enter 480ms cubic-bezier(0.22, 1, 0.36, 1) calc(var(--stagger, 0) * 45ms) backwards;
+}
+
+.th-stage-layer {
+  animation: th-hero-enter 520ms cubic-bezier(0.22, 1, 0.36, 1) calc(90ms + var(--stagger, 0) * 55ms) backwards;
 }
 
 .studio-shadow {
   box-shadow: var(--th-shadow-card);
+}
+
+/* Tactile button press with elastic squash-and-stretch rebound */
+.th-btn {
+  transition:
+    transform 280ms cubic-bezier(0.34, 1.56, 0.64, 1),
+    background-color 160ms ease,
+    border-color 160ms ease,
+    color 160ms ease,
+    box-shadow 180ms ease,
+    opacity 150ms ease;
+}
+
+.th-btn:active:not(:disabled) {
+  transform: scaleX(1.045) scaleY(0.935);
+  transition-duration: 80ms;
+}
+
+/* Creator attribution signature link: tight inline at rest, smooth horizontal glide & steady pill on hover/click */
+.th-creator-link {
+  position: relative;
+  display: inline-flex;
+  align-items: baseline;
+  padding: 0;
+  margin: 0;
+  border-radius: 7px;
+  text-decoration: none;
+  transition:
+    color 240ms var(--ease-out),
+    margin-left 240ms var(--ease-out),
+    margin-right 240ms var(--ease-out);
+}
+
+.th-creator-link-pill {
+  position: absolute;
+  inset: -3px -7px;
+  border-radius: 8px;
+  opacity: 0;
+  transform: scale(0.96);
+  transform-origin: center center;
+  pointer-events: none;
+  transition:
+    opacity 240ms var(--ease-out),
+    transform 240ms var(--ease-out);
+}
+
+.th-creator-link-text {
+  display: inline-block;
+  transform-origin: left center;
+  transition: transform 240ms var(--ease-out);
+}
+
+.th-creator-link-arrow {
+  align-self: center;
+  width: 0;
+  height: 12px;
+  margin-left: 0;
+  opacity: 0;
+  overflow: hidden;
+  flex-shrink: 0;
+  transform: translate3d(-4px, 0, 0) scale(0.88);
+  transition:
+    width 240ms var(--ease-out),
+    margin-left 240ms var(--ease-out),
+    opacity 200ms var(--ease-out),
+    transform 240ms var(--ease-out);
+}
+
+@media (hover: hover) and (pointer: fine) {
+  .th-creator-link:hover {
+    margin-left: 5px;
+    margin-right: 13px;
+  }
+
+  .th-creator-link:hover .th-creator-link-pill {
+    opacity: 1;
+    transform: scale(1);
+  }
+
+  .th-creator-link:hover .th-creator-link-text {
+    transform: scale(1.06);
+  }
+
+  .th-creator-link:hover .th-creator-link-arrow {
+    width: 13px;
+    margin-left: 6px;
+    opacity: 1;
+    transform: translate3d(2px, -0.5px, 0) scale(1);
+  }
+}
+
+.th-creator-link:active .th-creator-link-pill {
+  opacity: 1;
+  transform: scale(0.985);
+  transition-duration: 120ms;
+}
+
+.th-creator-link:active .th-creator-link-text {
+  transform: scale(1.02);
+  transition-duration: 120ms;
+}
+
+@media (prefers-reduced-motion: reduce) {
+
+  .th-creator-link,
+  .th-creator-link-pill,
+  .th-creator-link-text,
+  .th-creator-link-arrow {
+    transition: none;
+  }
+}
+
+/* View Transitions water-wave reveal (organic SVG turbulence boundary) */
+::view-transition-image-pair(root) {
+  isolation: isolate;
+}
+
+::view-transition-old(root),
+::view-transition-new(root) {
+  animation: none;
+  mix-blend-mode: normal;
+}
+
+::view-transition-old(root) {
+  z-index: 1;
+}
+
+::view-transition-new(root) {
+  z-index: 9998;
+}
+
+/* Concentric water ripple overlay rings (pure GPU transform composite) */
+@keyframes th-ripple-expand {
+  0% {
+    transform: translate(-50%, -50%) scale(0.02);
+    opacity: 0.78;
+  }
+
+  70% {
+    opacity: 0.34;
+  }
+
+  100% {
+    transform: translate(-50%, -50%) scale(1);
+    opacity: 0;
+  }
+}
+
+.th-water-ripple-ring {
+  position: fixed;
+  pointer-events: none;
+  z-index: 9999;
+  border-radius: 9999px;
+  border: 2.5px solid var(--th-spruce);
+  box-shadow: 0 0 18px rgba(62, 214, 164, 0.25);
+  will-change: transform, opacity;
+  animation: th-ripple-expand 1450ms cubic-bezier(0.22, 1, 0.36, 1) forwards;
+}
+
+.th-water-ripple-ring-trail {
+  animation-delay: 140ms;
+  animation-duration: 1550ms;
+  border-width: 1.5px;
+  border-color: var(--th-copper);
 }
 
 /* W3C / UC Berkeley Accessible Block-Link Card Pattern */
@@ -106,19 +338,21 @@ h4,
   position: relative;
   box-shadow: var(--th-shadow-card);
   transition:
-    transform 160ms cubic-bezier(0.22, 1, 0.36, 1),
-    box-shadow 160ms ease,
-    border-color 160ms ease,
-    background-color 160ms ease;
+    transform 220ms var(--ease-out),
+    box-shadow 220ms var(--ease-out),
+    border-color 180ms ease,
+    background-color 180ms ease;
 }
 
-.th-card:hover {
-  transform: translate(-1px, -2px);
-  box-shadow: var(--th-shadow-hover);
+@media (hover: hover) and (pointer: fine) {
+  .th-card:hover {
+    border-color: var(--th-line-strong);
+    box-shadow: var(--th-shadow-hover);
+  }
 }
 
 .th-card:has(.th-card-link:focus-visible) {
-  outline: 3px solid var(--th-cobalt);
+  outline: 2.5px solid var(--th-spruce);
   outline-offset: 2px;
 }
 
@@ -149,6 +383,7 @@ h4,
   0% {
     transform: translate3d(0, 0, 0);
   }
+
   100% {
     transform: translate3d(-50%, 0, 0);
   }
@@ -164,33 +399,35 @@ h4,
   animation-play-state: paused;
 }
 
-@keyframes th-float-gentle {
+/* Skeleton handoff shimmer (opacity only) */
+@keyframes th-skeleton-fade {
+
   0%,
   100% {
-    transform: translate3d(0, 0, 0);
+    opacity: 0.45;
   }
+
   50% {
-    transform: translate3d(0, -6px, 0);
+    opacity: 0.85;
   }
 }
 
-.th-float-gentle {
-  animation: th-float-gentle 6.5s ease-in-out infinite;
-}
-
-.th-float-gentle-alt {
-  animation: th-float-gentle 8s ease-in-out infinite;
+.th-skeleton-bone {
+  animation: th-skeleton-fade 1.4s ease-in-out infinite;
 }
 
 @keyframes th-shake {
+
   0%,
   100% {
     transform: translateX(0);
   }
+
   20%,
   60% {
     transform: translateX(-4px);
   }
+
   40%,
   80% {
     transform: translateX(4px);
@@ -202,6 +439,7 @@ h4,
 }
 
 @media (prefers-reduced-motion: reduce) {
+
   *,
   *::before,
   *::after {
@@ -210,17 +448,16 @@ h4,
     transition-duration: 0.01ms !important;
     scroll-behavior: auto !important;
   }
+
   .th-marquee-track {
     animation: none !important;
     width: auto;
     flex-wrap: wrap;
     justify-content: center;
   }
-  .th-float-gentle,
-  .th-float-gentle-alt {
-    animation: none !important;
-  }
-  .th-card:hover {
+
+  .th-card:hover,
+  .th-btn:active:not(:disabled) {
     transform: none;
   }
 }
